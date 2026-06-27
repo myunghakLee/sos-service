@@ -17,8 +17,9 @@ from dataclasses import dataclass, field
 from collections import Counter
 from pathlib import Path
 from typing import Dict, List, Optional
+from urllib.parse import quote
 
-from . import config
+from . import config, law_precedent_pdf
 from .rag import tokenize  # 동일 한국어 토크나이저 재사용
 
 
@@ -316,13 +317,15 @@ def accessible_from_results(results: List[Dict]) -> List[Dict]:
     accessible = []
     for r in results:
         source_file = resolve_source_file(r.get("raw_path", ""))
+        source_url = str(r.get("source_url") or "")
         accessible.append(
             {
                 "id": r["id"],
                 "title": r["case_title"],
                 "source_name": r["casebook_title"],
-                "source_url": r["source_url"],
+                "source_url": source_url,
                 "source_file_available": bool(source_file),
+                "source_pdf_available": law_precedent_pdf.is_law_precedent_url(source_url),
                 "facts": normalize_display_text(r["facts"]),
                 "issue": normalize_display_text(r["issue"]),
                 "result": normalize_display_text(r["result"]),
@@ -387,6 +390,22 @@ def source_file_for_case(case_id: str) -> Optional[Path]:
     return resolve_source_file(case.get("raw_path", ""))
 
 
+def source_pdf_for_case(case_id: str, *, force: bool = False) -> Optional[Path]:
+    case = get_case_by_id(case_id)
+    if not case:
+        return None
+    return law_precedent_pdf.ensure_cached_from_url(str(case.get("source_url") or ""), force=force)
+
+
+def source_pdf_filename_for_case(case_id: str) -> str:
+    case = get_case_by_id(case_id) or {}
+    seq = law_precedent_pdf.prec_seq_from_url(str(case.get("source_url") or ""))
+    if seq:
+        return law_precedent_pdf.filename_for_prec_seq(seq)
+    safe_id = re.sub(r"[^A-Za-z0-9_-]+", "_", case_id).strip("_")
+    return f"law_precedent_{safe_id[-80:] or 'case'}.pdf"
+
+
 def markdown_for_case(case_id: str) -> Optional[str]:
     case = get_case_by_id(case_id)
     if not case:
@@ -402,6 +421,9 @@ def markdown_for_case(case_id: str) -> Optional[str]:
     source_url = str(case.get("source_url") or "").strip()
     if source_url.startswith(("https://", "http://")):
         lines.append(f"- 원문 링크: [{source_url}]({source_url})")
+    if law_precedent_pdf.is_law_precedent_url(source_url):
+        encoded_id = quote(case_id, safe="")
+        lines.append(f"- 판례 PDF 다운로드: [PDF](/api/casebook-files/{encoded_id}/source.pdf)")
     if topic_text:
         lines.append(f"- 관련 주제: {topic_text}")
     lines.extend(

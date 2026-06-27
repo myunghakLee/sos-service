@@ -12,6 +12,8 @@ import json
 import pickle
 import re
 import sys
+import math
+from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
@@ -20,6 +22,29 @@ from . import config
 _retriever: Any = None
 _load_error: Optional[str] = None
 _chunk_offsets: Optional[Dict[str, int]] = None
+_statute_title_cache: Optional[List[tuple[str, str, str, str]]] = None
+_TOKEN_RE = re.compile(r"[0-9A-Za-z]+|[가-힣]+")
+_HANGUL_RUN = re.compile(r"[가-힣]{2,}")
+_TITLE_MATCH_STOPWORDS = {
+    "거래",
+    "물건",
+    "피해",
+    "피해자",
+    "지원",
+    "신고",
+    "처리",
+    "업무",
+    "제한",
+    "책임",
+    "정보",
+    "제공",
+    "확인",
+    "폐업",
+    "환급",
+    "금지",
+    "보호",
+    "관리",
+}
 
 
 def enabled() -> bool:
@@ -199,6 +224,40 @@ def _search_ids(query: str, top_k: int, candidates: int) -> List[str]:
         return []
 
 
+def _search_ids_by_group(query: str, group: str, top_k: int, candidates: int) -> List[str]:
+    """Search the unified index broadly, then keep only one document group.
+
+    The corpus mixes statutes, precedents, 생활법령 pages, and consumer cases in one
+    rank list. A plain top-k can be dominated by one group, so statute/case callers
+    need a wider retrieval pass before filtering.
+    """
+    retriever = get_retriever()
+    if retriever is None:
+        return []
+    try:
+        dense = retriever._dense(query, candidates)  # type: ignore[attr-defined]  # noqa: SLF001
+        sparse = retriever._bm25(query, candidates)  # type: ignore[attr-defined]  # noqa: SLF001
+        fused = retriever._rrf(dense, sparse)  # type: ignore[attr-defined]  # noqa: SLF001
+    except Exception:  # noqa: BLE001 - fall back to public search if internals change.
+        fused = _search_ids(query, top_k=candidates, candidates=candidates)
+
+    out: List[str] = []
+    seen: set[str] = set()
+    for chunk_id in fused:
+        if chunk_id in seen:
+            continue
+        meta = _meta_for(chunk_id)
+        if meta.get("group") != group:
+            continue
+        if group == "statute" and meta.get("is_latest") is False:
+            continue
+        seen.add(chunk_id)
+        out.append(chunk_id)
+        if len(out) >= top_k:
+            break
+    return out
+
+
 def _as_list(value: Any) -> List[Any]:
     if value is None:
         return []
@@ -207,6 +266,76 @@ def _as_list(value: Any) -> List[Any]:
 
 def _score(rank: int) -> float:
     return round(1.0 / (rank + 1), 4)
+
+
+def _tokens(text: str) -> List[str]:
+    text = str(text or "").lower()
+    tokens = _TOKEN_RE.findall(text)
+    for run in _HANGUL_RUN.findall(text):
+        for i in range(len(run) - 1):
+            tokens.append(run[i : i + 2])
+    return tokens
+
+
+def _lexical_relevance(query: str, title: str, text: str) -> float:
+    q_tokens = _tokens(query)
+    if not q_tokens:
+        return 0.0
+    q_tf = Counter(q_tokens)
+    title_tf = Counter(_tokens(title))
+    text_tf = Counter(_tokens(text[:2400]))
+    score = 0.0
+    for token, q_count in q_tf.items():
+        title_count = title_tf.get(token, 0)
+        text_count = text_tf.get(token, 0)
+        if not title_count and not text_count:
+            continue
+        weight = 1.0 + min(len(token), 4) / 4
+        score += weight * min(q_count, 2) * (3.0 * min(title_count, 2) + min(text_count, 3))
+    return score / math.sqrt(max(len(q_tokens), 1))
+
+
+def _domain_mismatch_penalty(query: str, title: str) -> float:
+    q = str(query or "")
+    t = str(title or "")
+    penalty = 0.0
+    mismatch_groups = [
+        (("자동차", "차량", "하자차량"), ("자동차", "차량", "중고차")),
+        (("전세사기", "전세피해", "주택임대차"), ("전세", "임대차", "보증금", "집주인", "임대인")),
+        (("전기통신금융사기", "금융사기", "사기이용계좌", "피해금 환급"), ("보이스피싱", "메신저피싱", "금융", "계좌", "피해금", "지급정지")),
+        (("보험사기", "보험"), ("보험",)),
+        (("의약품", "약사법", "의료법", "환자"), ("병원", "의료", "시술", "수술", "의약품", "약", "환자")),
+        (("부동산", "공인중개사"), ("부동산", "공인중개사", "전세", "월세", "매매")),
+    ]
+    for title_terms, query_terms in mismatch_groups:
+        if any(term in t for term in title_terms) and not any(term in q for term in query_terms):
+            penalty += 18.0
+    if any(term in t for term in ("전환사채", "신주인수권부사채", "사채관리회사", "회사채", "사채의 발행", "사채원부")) and any(
+        term in q for term in ("사채", "사채업자", "불법대부", "불법사금융", "고금리", "최고이자율", "과도한 이자", "이자 과다")
+    ):
+        penalty += 22.0
+    return penalty
+
+
+def _domain_match_boost(query: str, title: str) -> float:
+    q = str(query or "")
+    t = str(title or "")
+    boost = 0.0
+    if any(term in q for term in ("사채", "고금리", "불법대부", "불법사금융", "최고이자율", "과도한 이자", "이자 과다")):
+        if any(term in t for term in ("대부업", "불법사금융", "이자제한", "채권의 공정한 추심", "불법적 채권추심")):
+            boost += 20.0
+    if any(term in q for term in ("중고거래", "미배송", "물건을 안 보내", "돈만 받고")):
+        if "형법 제347조" in t or "제347조(사기)" in t:
+            boost += 14.0
+        if any(term in t for term in ("전자상거래", "통신판매중개", "개인 간 거래")):
+            boost += 6.0
+    if any(term in q for term in ("헬스장", "PT", "회원권", "계속거래")):
+        if any(term in t for term in ("방문판매", "계속거래", "할부거래", "항변권")):
+            boost += 12.0
+    if any(term in q for term in ("임금", "월급", "급여", "체불", "알바")):
+        if any(term in t for term in ("근로기준법", "임금채권보장", "체불 임금", "미지급 임금")):
+            boost += 12.0
+    return boost
 
 
 def _law_title(rec: Dict[str, Any]) -> str:
@@ -220,6 +349,68 @@ def _law_title(rec: Dict[str, Any]) -> str:
     return law_name
 
 
+def _statute_titles() -> List[tuple[str, str, str, str]]:
+    global _statute_title_cache
+    if _statute_title_cache is not None:
+        return _statute_title_cache
+    retriever = get_retriever()
+    rows: List[tuple[str, str, str, str]] = []
+    if retriever is not None:
+        for meta in getattr(retriever, "meta", []) or []:
+            if meta.get("group") != "statute" or meta.get("is_latest") is False:
+                continue
+            article_id = str(meta.get("article_id") or "")
+            if not article_id and not meta.get("article_no"):
+                continue
+            rows.append(
+                (
+                    str(meta.get("chunk_id") or meta.get("id") or ""),
+                    str(meta.get("law_name") or ""),
+                    str(meta.get("article_title") or ""),
+                    article_id,
+                )
+            )
+    _statute_title_cache = [row for row in rows if row[0]]
+    return _statute_title_cache
+
+
+def _title_match_statute_ids(query: str, limit: int) -> List[str]:
+    scored: List[tuple[float, str]] = []
+    q = str(query or "")
+    q_tokens = set(_tokens(q))
+    if not q_tokens:
+        return []
+    for chunk_id, law_name, article_title, article_id in _statute_titles():
+        title_text = f"{law_name} {article_title} {article_id}"
+        title_tokens = set(_tokens(title_text))
+        overlap = {token for token in (q_tokens & title_tokens) if token not in _TITLE_MATCH_STOPWORDS}
+        if not overlap:
+            continue
+        score = _lexical_relevance(q, title_text, "")
+        if article_title and article_title in q and article_title not in _TITLE_MATCH_STOPWORDS:
+            score += 8.0
+        if law_name and law_name in q:
+            score += 4.0
+        if len(article_title) >= 2 and any(token in article_title for token in overlap):
+            score += 2.0
+        if law_name not in q and score < 5.0:
+            continue
+        if score > 0:
+            scored.append((score, chunk_id))
+    scored.sort(key=lambda x: -x[0])
+    out: List[str] = []
+    seen_articles: set[str] = set()
+    for _, chunk_id in scored:
+        article = str(_meta_for(chunk_id).get("article_id") or chunk_id)
+        if article in seen_articles:
+            continue
+        seen_articles.add(article)
+        out.append(chunk_id)
+        if len(out) >= limit:
+            break
+    return out
+
+
 def _legal_result(chunk_id: str, rank: int) -> Optional[Dict[str, Any]]:
     rec = _merged_record(chunk_id)
     if rec.get("group") != "statute":
@@ -228,6 +419,8 @@ def _legal_result(chunk_id: str, rank: int) -> Optional[Dict[str, Any]]:
     if not text:
         return None
     article_id = rec.get("article_id")
+    if not article_id and not rec.get("article_no"):
+        return None
     return {
         "id": chunk_id,
         "title": _law_title(rec),
@@ -256,27 +449,45 @@ def _candidate_statute_ids(query: str, top_k: int) -> List[str]:
     if retriever is None:
         return []
     art_index = getattr(retriever, "art_index", {}) or {}
-    source_top_k = max(top_k * 30, 120)
-    candidates = max(source_top_k, 120)
+    direct_top_k = max(top_k * 8, 32)
+    candidates = max(top_k * 160, 640)
     statute_ids: List[str] = []
     seen_chunk: set[str] = set()
     cap = max(top_k * 4, 12)
-    for chunk_id in _search_ids(query, top_k=source_top_k, candidates=candidates):
+
+    for chunk_id in _search_ids_by_group(query, "statute", top_k=direct_top_k, candidates=candidates):
+        if chunk_id not in seen_chunk:
+            seen_chunk.add(chunk_id)
+            statute_ids.append(chunk_id)
+        if len(statute_ids) >= cap:
+            return statute_ids
+
+    source_top_k = max(top_k * 80, 320)
+    for chunk_id in _search_ids_by_group(query, "case", top_k=source_top_k, candidates=candidates):
         meta = _meta_for(chunk_id)
-        group = meta.get("group")
-        if group == "statute":
-            if chunk_id not in seen_chunk:
-                seen_chunk.add(chunk_id)
-                statute_ids.append(chunk_id)
-        elif group == "case":
-            for article_id in (meta.get("cited_article_ids") or []):
-                for sid in art_index.get(article_id, [])[:1]:
-                    if sid not in seen_chunk:
-                        seen_chunk.add(sid)
-                        statute_ids.append(sid)
+        for article_id in (meta.get("cited_article_ids") or []):
+            for sid in art_index.get(article_id, [])[:1]:
+                if sid not in seen_chunk:
+                    seen_chunk.add(sid)
+                    statute_ids.append(sid)
         if len(statute_ids) >= cap:
             break
     return statute_ids
+
+
+def _case_expanded_queries(query: str, limit: int = 3) -> List[str]:
+    queries: List[str] = []
+    for chunk_id in _search_ids_by_group(query, "case", top_k=limit, candidates=900):
+        rec = _merged_record(chunk_id)
+        text = _case_full_text(chunk_id, rec)
+        parts = [
+            str(rec.get("case_title") or rec.get("title") or ""),
+            text[:900],
+        ]
+        expanded = " ".join(part for part in parts if part).strip()
+        if expanded:
+            queries.append(expanded)
+    return queries
 
 
 def search_legal(query: str, top_k: int = 5, topics: Optional[List[str]] = None) -> List[Dict[str, Any]]:
@@ -286,14 +497,49 @@ def search_legal(query: str, top_k: int = 5, topics: Optional[List[str]] = None)
     max_per_law = max(2, (top_k + 1) // 2)
     seen_articles: set[str] = set()
     per_law: Dict[str, int] = {}
+    expanded_queries = [query] + _case_expanded_queries(query)
+    candidate_ids: List[str] = []
+    seen_candidate: set[str] = set()
+    for candidate_query in expanded_queries:
+        for chunk_id in _title_match_statute_ids(candidate_query, limit=max(top_k * 3, 12)):
+            if chunk_id in seen_candidate:
+                continue
+            seen_candidate.add(chunk_id)
+            candidate_ids.append(chunk_id)
+        for chunk_id in _candidate_statute_ids(candidate_query, top_k=max(top_k, 6)):
+            if chunk_id in seen_candidate:
+                continue
+            seen_candidate.add(chunk_id)
+            candidate_ids.append(chunk_id)
+
+    scored: List[tuple[float, int, str]] = []
+    for rank, chunk_id in enumerate(candidate_ids):
+        rec = _merged_record(chunk_id)
+        title = _law_title(rec)
+        text = str(rec.get("raw_text") or rec.get("snippet") or "")
+        original_relevance = _lexical_relevance(query, title, text)
+        expanded_relevance = max(
+            (_lexical_relevance(q, title, text) for q in expanded_queries[1:] if q),
+            default=0.0,
+        )
+        source_type = str(rec.get("source_type") or rec.get("doc_type") or "")
+        law_name = str(rec.get("law_name") or "")
+        national_boost = 0.0 if any(term in law_name for term in ("조례", "훈령", "예규", "고시")) else 0.4
+        mismatch_penalty = max(_domain_mismatch_penalty(q, title) for q in expanded_queries if q)
+        domain_boost = max(_domain_match_boost(q, title) for q in expanded_queries if q)
+        relevance = (2.4 * original_relevance) + (0.8 * expanded_relevance) + national_boost + domain_boost - mismatch_penalty
+        # Keep a little of the hybrid rank signal, but let textual fit decide the final order.
+        scored.append((relevance + (0.25 / (rank + 1)), rank, chunk_id))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+
     primary: List[Dict[str, Any]] = []
     overflow: List[Dict[str, Any]] = []
-    for rank, chunk_id in enumerate(_candidate_statute_ids(query, top_k)):
+    for out_rank, (_, _, chunk_id) in enumerate(scored):
         meta = _meta_for(chunk_id)
         article_key = str(meta.get("article_id") or chunk_id)
         if article_key in seen_articles:
             continue
-        result = _legal_result(chunk_id, rank)
+        result = _legal_result(chunk_id, out_rank)
         if not result:
             continue
         if topic_set and not (topic_set & set(result.get("topic") or [])):
@@ -458,16 +704,20 @@ def _case_result(chunk_id: str, rank: int) -> Optional[Dict[str, Any]]:
 
 
 def _case_dedupe_key(rec: Dict[str, Any], chunk_id: str) -> str:
+    source_url = str(rec.get("source_url") or "").strip()
+    title = str(rec.get("case_title") or rec.get("title") or "").strip()
+    if source_url:
+        return f"url:{source_url}#{title}"
     return str(rec.get("doc_id") or rec.get("parent_id") or chunk_id)
 
 
 def search_cases(query: str, top_k: int = 3, topics: Optional[List[str]] = None) -> List[Dict[str, Any]]:
-    source_top_k = max(top_k * 40, 160)
-    candidates = max(source_top_k, 160)
+    source_top_k = max(top_k * 60, 240)
+    candidates = max(source_top_k * 3, 720)
     topic_set = set(topics or [])
     seen: set[str] = set()
     results: List[Dict[str, Any]] = []
-    for rank, chunk_id in enumerate(_search_ids(query, top_k=source_top_k, candidates=candidates)):
+    for rank, chunk_id in enumerate(_search_ids_by_group(query, "case", top_k=source_top_k, candidates=candidates)):
         rec = _meta_for(chunk_id)
         if rec.get("group") != "case":
             continue

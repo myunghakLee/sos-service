@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, Iterator
 from urllib.parse import quote
 
-from . import casebook, prompts
+from . import casebook, law_precedent_pdf, prompts
 from .agents import guide_agent as ga
 from .agents import supervisor_agent as sa
 from .agents import verify_agent as va
@@ -331,6 +331,10 @@ def _format_casebook_artifact(ctx: Dict[str, Any]) -> str:
                 lines.append(
                     f"- 원본 파일 다운로드: [원본 파일](/api/casebook-files/{encoded_id}/source)"
                 )
+            if item.get("source_pdf_available") or law_precedent_pdf.is_law_precedent_url(source_url):
+                lines.append(
+                    f"- 판례 PDF 다운로드: [PDF](/api/casebook-files/{encoded_id}/source.pdf)"
+                )
         if topic_text:
             lines.append(f"- 관련 주제: {topic_text}")
         if item.get("score") is not None:
@@ -391,6 +395,20 @@ def _casebook_context_from_query(case_id: str, query: str) -> Dict[str, Any]:
         "case_id": case_id,
         "casebook_cases": casebook.brief_from_results(results),
         "casebook_accessible": casebook.accessible_from_results(results),
+        "casebook_query": query,
+        "casebook_queries": [query] if query else [],
+    }
+
+
+def _casebook_context_from_queries(case_id: str, queries: list[str]) -> Dict[str, Any]:
+    results, used_query = ga.search_casebook_multi(queries, top_k=3)
+    clean_queries = [q for q in queries if str(q or "").strip()]
+    return {
+        "case_id": case_id,
+        "casebook_cases": casebook.brief_from_results(results),
+        "casebook_accessible": casebook.accessible_from_results(results),
+        "casebook_query": used_query or (clean_queries[0] if clean_queries else ""),
+        "casebook_queries": clean_queries,
     }
 
 
@@ -405,6 +423,37 @@ def _legal_query_for_out_of_scope(summary: str, triage: Dict[str, Any], routing:
     labor_terms = ("임금체불", "임금 체불", "체불임금", "급여 미지급", "월급", "노동청", "고용노동", "근로기준법")
     if any(term in source for term in labor_terms) or ("알바" in source and any(term in source for term in ("급여", "월급", "임금"))):
         return "임금체불 급여 미지급 근로기준법 임금채권보장법 대지급금 체불임금 사업주 확인서"
+    try:
+        out = get_client().chat_json(
+            [
+                {
+                    "role": "system",
+                    "content": "법령 RAG 검색어를 만드는 Legal Search Agent입니다. 판단이나 안내문을 쓰지 말고 검색어만 만듭니다.",
+                },
+                {
+                    "role": "user",
+                    "content": (
+                        "아래 사건과 범위 판단을 보고, 관련 법령 조문을 찾기 위한 한국어 검색어 8~16개를 한 줄로 만드세요. "
+                        "분쟁유형, 관련 법률명 후보, 핵심 법률 개념을 포함하세요. 무관한 기관명은 빼세요.\n"
+                        "예: 헬스장 폐업 계속거래 계약해지 환급 방문판매법 할부거래법 항변권\n"
+                        "예: 사채업자 과도한 이자 불법사금융 대부업법 이자제한법 채권추심법 최고이자율\n"
+                        "예: 중고거래 사기 미배송 형법 사기 민법 채무불이행 전자상거래법\n\n"
+                        f"[사건]\n{summary}\n\n"
+                        f"[범위 판단]\n{json.dumps(triage, ensure_ascii=False)}\n\n"
+                        f"[라우팅]\n{json.dumps(routing, ensure_ascii=False)}\n\n"
+                        'JSON만 출력: {"query": ""}'
+                    ),
+                },
+            ],
+            enable_thinking=False,
+            max_tokens=300,
+            retries=1,
+        )
+        query = str((out or {}).get("query") or "").strip()
+        if 4 <= len(query) <= 220:
+            return query
+    except Exception:  # noqa: BLE001
+        pass
     return _clip_text(source, 500)
 
 
@@ -470,6 +519,7 @@ def _casebook_query_for_out_of_scope(
                         "아래 사건과 범위 판단을 보고, 한국어 사례집 검색용 핵심 키워드 6~12개를 한 줄로 만드세요. "
                         "품목, 분쟁유형, 결제방식, 핵심 상황을 포함하고 무관한 기관명·법령명은 빼세요. "
                         "예: 헬스장 폐업 자동결제 환급 계약해지 카드 할부\n\n"
+                        "예: 사채업자 과도한 이자 불법사금융 대부업 이자제한 불법추심\n\n"
                         f"[사건]\n{summary}\n\n"
                         f"[범위 판단]\n{json.dumps(triage, ensure_ascii=False)}\n\n"
                         'JSON만 출력: {"query": ""}'
@@ -505,6 +555,8 @@ def _append_casebook_brief(text: str, ctx: Dict[str, Any]) -> str:
         if casebook_id:
             encoded_id = quote(casebook_id, safe="")
             download = f" / [사례 파일](/api/casebook-files/{encoded_id}/download.md)"
+            if law_precedent_pdf.is_law_precedent_url(str(item.get("source_url") or "")):
+                download += f" / [PDF](/api/casebook-files/{encoded_id}/source.pdf)"
         lines.append(f"- {title}({source}): {result}{download}")
     block = "\n".join(lines)
     marker = "\n\n**공식 사이트 확인**"
@@ -570,7 +622,8 @@ def _stream_out_of_scope(
         "message": "Legal Agent가 관련 법령과 위반 가능성을 정리하고 있어요…",
     }
     legal_query = _legal_query_for_out_of_scope(summary, triage, routing)
-    legal = ga.retrieve_legal(legal_query, [], top_k=4)
+    legal_queries = [legal_query, summary, str(triage.get("reason") or ""), str(routing.get("rationale") or "")]
+    legal = ga.retrieve_legal_multi(legal_queries, [], top_k=4)
     legal_analysis = ga.analyze_legal_context(
         {"요약": summary, "범위판단": triage, "라우팅": routing},
         legal,
@@ -578,7 +631,7 @@ def _stream_out_of_scope(
     yield _agent_debug_event(
         "retrieval",
         "routing",
-        {"tool": "RAG Search", "query": legal_query, "case_types": []},
+        {"tool": "RAG Search", "query": legal_query, "queries": legal_queries, "case_types": []},
         _legal_hits_debug(legal),
         kind="tool",
     )
@@ -590,11 +643,12 @@ def _stream_out_of_scope(
     )
     reply = _append_legal_analysis_brief(reply, legal_analysis)
     casebook_query = _casebook_query_for_out_of_scope(summary, triage, routing)
-    casebook_ctx = _casebook_context_from_query(case_id, casebook_query)
+    casebook_queries = [casebook_query, summary, str(triage.get("reason") or ""), str(routing.get("rationale") or "")]
+    casebook_ctx = _casebook_context_from_queries(case_id, casebook_queries)
     yield _agent_debug_event(
         "casebook",
         "routing",
-        {"tool": "Casebook Search", "query": casebook_query},
+        {"tool": "Casebook Search", "query": casebook_ctx.get("casebook_query"), "queries": casebook_queries},
         _casebook_hits_debug(casebook_ctx),
         kind="tool",
     )
@@ -720,7 +774,7 @@ def handle_turn(case_id: str, user_message: str) -> Iterator[Dict[str, Any]]:
                 "stage": stage,
                 "message": _status_for(stage, gate.get("reason", "")),
             }
-            reply = gate.get("assistant_reply") or "사기 피해 상담인지 조금만 더 설명해 주세요."
+            reply = gate.get("assistant_reply") or "SOS는 사기 피해와 법률/분쟁 대응 절차만 도와드릴 수 있습니다. 관련 피해나 분쟁 상황이 있으면 알려주세요."
             full = yield from _stream_text_static(reply)
             cs.add_message(case_id, "assistant", full)
             cs.update_case(case_id, stage=stage)
@@ -759,7 +813,7 @@ def handle_turn(case_id: str, user_message: str) -> Iterator[Dict[str, Any]]:
 
         if action in ("respond", "safety"):
             reply = decision.get("assistant_reply") or (
-                "사기 피해 구제를 돕기 위해 어떤 일이 있었는지 조금만 더 설명해 주세요."
+                "SOS는 사기 피해와 법률/분쟁 대응 절차만 도와드릴 수 있습니다. 관련 피해나 분쟁 상황이 있으면 알려주세요."
             )
             full = yield from _stream_text_static(reply)
             cs.add_message(case_id, "assistant", full)
@@ -989,10 +1043,7 @@ def _stream_guidance(ctx: Dict[str, Any]) -> Iterator[Dict[str, Any]]:
     ]
     legal_view = [{"title": l["title"], "text": l["text"][:400]} for l in ctx["legal"]]
     legal_analysis = ctx.get("legal_analysis") or {}
-    inst_ids = {str(i.get("id") or "") for i in ctx["institutions"]}
-    case_types = {str(t) for t in (ctx.get("routing") or {}).get("case_types", [])}
-    criminal_primary = inst_ids == {"police_ecrm"} or ("fraud" in case_types and "police_ecrm" in inst_ids)
-    prompt_casebook_cases = [] if criminal_primary else ctx.get("casebook_cases", [])
+    prompt_casebook_cases = ctx.get("casebook_cases", [])
     output_casebook_ctx = _casebook_output_context(ctx, prompt_casebook_cases)
     prompt = prompts.GUIDANCE_INSTRUCTION.format(
         case_json=json.dumps(ctx["case_record"], ensure_ascii=False),

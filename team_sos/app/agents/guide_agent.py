@@ -1540,6 +1540,76 @@ def retrieve_legal(query: str, case_types: List[str], top_k: int = 4) -> List[Di
     return hits
 
 
+def _unique_queries(*queries: str) -> List[str]:
+    seen: set[str] = set()
+    out: List[str] = []
+    for query in queries:
+        value = re.sub(r"\s+", " ", str(query or "")).strip()
+        if not value or value in seen:
+            continue
+        seen.add(value)
+        out.append(value)
+    return out
+
+
+def retrieve_legal_multi(queries: List[str], case_types: List[str], top_k: int = 4) -> List[Dict[str, Any]]:
+    seen: set[str] = set()
+    merged: List[Dict[str, Any]] = []
+    hit_lists = [
+        retrieve_legal(query, case_types, top_k=max(top_k, 5))
+        for query in _unique_queries(*queries)
+    ]
+    max_len = max((len(items) for items in hit_lists), default=0)
+    for rank in range(max_len):
+        for items in hit_lists:
+            if rank >= len(items):
+                continue
+            item = items[rank]
+            basis = item.get("legal_basis") or []
+            key = str(basis[0] if basis else item.get("id") or item.get("title") or "")
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            merged.append(item)
+            if len(merged) >= top_k:
+                return merged
+    return merged
+
+
+def search_casebook_multi(queries: List[str], top_k: int = 3) -> tuple[List[Dict[str, Any]], str]:
+    seen: set[str] = set()
+    merged: List[Dict[str, Any]] = []
+    used_query = ""
+    for query in _unique_queries(*queries):
+        results = casebook.search(query, top_k=max(top_k, 5))
+        if results and not used_query:
+            used_query = query
+        for item in results:
+            key = str(item.get("doc_id") or item.get("source_url") or item.get("id") or "")
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            merged.append(item)
+            if len(merged) >= top_k:
+                return merged, used_query or query
+    return merged, used_query
+
+
+def casebook_legal_queries(results: List[Dict[str, Any]], limit: int = 2) -> List[str]:
+    queries: List[str] = []
+    for item in results[:limit]:
+        parts = [
+            str(item.get("case_title") or ""),
+            str(item.get("facts") or "")[:260],
+            str(item.get("issue") or "")[:220],
+            str(item.get("result") or "")[:220],
+        ]
+        query = " ".join(part for part in parts if part).strip()
+        if query:
+            queries.append(query)
+    return queries
+
+
 def analyze_legal_context(case_record: Dict[str, Any], legal: List[Dict[str, Any]]) -> Dict[str, Any]:
     return legal_agent.analyze(case_record, legal)
 
@@ -1577,8 +1647,6 @@ def build_guidance_context_agentic(case_id: str) -> Dict[str, Any]:
     summary = record.get("요약") or record.get("피해유형") or ""
 
     institutions, generated = resolve_institutions_agentic(routing, summary)
-    legal = retrieve_legal(routing.get("legal_query", summary), routing.get("case_types", []))
-    legal_analysis = analyze_legal_context(record, legal)
     record_query = " ".join(
         str(record.get(k, "")) for k in ("피해유형", "거래방식", "요약")
     ).strip()
@@ -1588,14 +1656,26 @@ def build_guidance_context_agentic(case_id: str) -> Dict[str, Any]:
     routing_query = " ".join(
         str(routing.get(k, "")) for k in ("rationale", "legal_query")
     ).strip()
-    case_query = routing.get("casebook_query") or record_query or summary or message_query or routing_query
-    casebook_results = casebook.search(case_query, top_k=3)
-    if not casebook_results and message_query and message_query != case_query:
-        case_query = message_query
-        casebook_results = casebook.search(case_query, top_k=3)
-    if not casebook_results and routing_query and routing_query != case_query:
-        case_query = routing_query
-        casebook_results = casebook.search(case_query, top_k=3)
+    casebook_queries = _unique_queries(
+        record_query,
+        message_query,
+        str(routing.get("casebook_query") or ""),
+        summary,
+        routing_query,
+    )
+    casebook_results, case_query = search_casebook_multi(casebook_queries, top_k=3)
+    if not case_query:
+        case_query = casebook_queries[0] if casebook_queries else ""
+    legal_queries = _unique_queries(
+        *casebook_legal_queries(casebook_results),
+        str(routing.get("legal_query") or ""),
+        record_query,
+        message_query,
+        summary,
+        routing_query,
+    )
+    legal = retrieve_legal_multi(legal_queries, routing.get("case_types", []))
+    legal_analysis = analyze_legal_context(record, legal)
     casebook_cases = casebook.brief_from_results(casebook_results)
     casebook_accessible = casebook.accessible_from_results(casebook_results)
     user_cases = cs.find_similar_cases(

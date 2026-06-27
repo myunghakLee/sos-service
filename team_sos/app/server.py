@@ -74,6 +74,21 @@ def download_casebook_source(case_id: str) -> FileResponse:
     return FileResponse(source, filename=source.name)
 
 
+@app.get("/api/casebook-files/{case_id}/source.pdf")
+def download_casebook_source_pdf(case_id: str) -> FileResponse:
+    try:
+        source = casebook.source_pdf_for_case(case_id)
+    except Exception as exc:  # noqa: BLE001 - convert upstream/cache failures to HTTP status.
+        raise HTTPException(502, f"law.go.kr PDF download failed: {exc}") from exc
+    if source is None:
+        raise HTTPException(404, "PDF source not available for this case")
+    return FileResponse(
+        source,
+        media_type="application/pdf",
+        filename=casebook.source_pdf_filename_for_case(case_id),
+    )
+
+
 class SessionResp(BaseModel):
     case_id: str
 

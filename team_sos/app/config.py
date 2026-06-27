@@ -56,6 +56,7 @@ CASEBOOK_INDEX_PATH = _path("CASEBOOK_INDEX_PATH", "data/index/casebook_bm25.pkl
 SCHEMA_STORE_PATH = _path("SCHEMA_STORE_PATH", "data/schemas/institutions.json")
 CHAT_LOG_DIR = _path("CHAT_LOG_DIR", "data/chat_logs")
 CHAT_LOG_ENABLED = _bool("CHAT_LOG_ENABLED", "1")
+LAW_PDF_CACHE_DIR = _path("LAW_PDF_CACHE_DIR", "data/law_pdfs")
 
 # --- DocumentParser unified RAG ---
 UNIFIED_RAG_ENABLED = _bool("UNIFIED_RAG_ENABLED", "1")
