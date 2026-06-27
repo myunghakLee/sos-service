@@ -374,6 +374,17 @@ def _similar_cases_artifact_event(ctx: Dict[str, Any]) -> Dict[str, Any] | None:
     }
 
 
+def _casebook_output_context(ctx: Dict[str, Any], casebook_cases: list[Dict[str, Any]]) -> Dict[str, Any]:
+    """Keep guidance text, appended brief, and downloadable artifact on the same casebook set."""
+    if casebook_cases:
+        return ctx
+    return {
+        **ctx,
+        "casebook_cases": [],
+        "casebook_accessible": [],
+    }
+
+
 def _casebook_context_from_query(case_id: str, query: str) -> Dict[str, Any]:
     results = casebook.search(query, top_k=3)
     return {
@@ -982,6 +993,7 @@ def _stream_guidance(ctx: Dict[str, Any]) -> Iterator[Dict[str, Any]]:
     case_types = {str(t) for t in (ctx.get("routing") or {}).get("case_types", [])}
     criminal_primary = inst_ids == {"police_ecrm"} or ("fraud" in case_types and "police_ecrm" in inst_ids)
     prompt_casebook_cases = [] if criminal_primary else ctx.get("casebook_cases", [])
+    output_casebook_ctx = _casebook_output_context(ctx, prompt_casebook_cases)
     prompt = prompts.GUIDANCE_INSTRUCTION.format(
         case_json=json.dumps(ctx["case_record"], ensure_ascii=False),
         conversation_json=json.dumps(ctx.get("recent_messages", []), ensure_ascii=False),
@@ -1028,19 +1040,19 @@ def _stream_guidance(ctx: Dict[str, Any]) -> Iterator[Dict[str, Any]]:
     if chunk:
         yield {"type": "token", "text": chunk}
     final = ga.finalize_guidance_text("".join(acc), source_text)
-    if ctx.get("casebook_cases"):
+    if output_casebook_ctx.get("casebook_cases"):
         final = re.sub(
             r"제공된\s*유사\s*사례집[^.\n]*(?:없|생략)[^.\n]*(?:\.|$)",
             "공개 사례집 검색 결과는 아래 유사 사례 원문 모음 파일에서 확인할 수 있습니다. 정확히 같은 결과를 보장하지 않는 참고자료로 보세요.",
             final,
         )
     final = _reinforce_payment_recovery_steps(final, ctx)
-    final = _append_casebook_brief(final, ctx)
+    final = _append_casebook_brief(final, output_casebook_ctx)
     final = _append_official_sites(final, ctx["institutions"])
     if final != "".join(acc):
         yield {"type": "replace", "text": final}
     full = final
-    artifact = _similar_cases_artifact_event(ctx)
+    artifact = _similar_cases_artifact_event(output_casebook_ctx)
     if artifact:
         yield artifact
     return full

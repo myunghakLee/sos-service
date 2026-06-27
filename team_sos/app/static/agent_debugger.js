@@ -121,7 +121,7 @@
       <div class="agent-debug-head">
         <div class="agent-debug-title">Agent Debugger</div>
         <div class="agent-debug-current">대기 중</div>
-        <button class="agent-debug-play" type="button" title="경로 자동 재생" aria-label="경로 자동 재생">▶</button>
+        <button class="agent-debug-play" type="button" title="처음부터 경로 재생" aria-label="처음부터 경로 재생">▶</button>
         <button class="agent-debug-close" type="button" aria-label="닫기">×</button>
       </div>
       <div class="agent-debug-stage">현재 활성 Agent가 있으면 다이어그램에서 하이라이트됩니다.</div>
@@ -286,7 +286,6 @@
       if (routeMode === 'manual') return;
       const nextRoute = routeFromCallLog(false);
       if (!nextRoute.length) return;
-      api.open();
       routeMode = 'realtime';
       currentRouteKeys = nextRoute;
       drawRoute(currentRouteKeys);
@@ -318,17 +317,23 @@
       routeTimer = setTimeout(playRealtimeQueue, 560);
     }
 
-    function loopRoute() {
-      if (routeMode !== 'loop' || currentRouteKeys.length < 2) return;
-      const nextIndex = (currentRouteIndex + 1) % currentRouteKeys.length;
+    function playRouteOnceStep() {
+      if (routeMode !== 'replay' || currentRouteKeys.length < 2) return;
+      const nextIndex = currentRouteIndex + 1;
+      if (nextIndex >= currentRouteKeys.length) {
+        routeMode = 'held';
+        moveToRouteIndex(currentRouteKeys.length - 1);
+        lastMessage = `답변 경로 완료: ${labelForKey(currentRouteKeys[currentRouteIndex])}`;
+        render();
+        return;
+      }
       moveToRouteIndex(nextIndex);
-      routeTimer = setTimeout(loopRoute, 680);
+      routeTimer = setTimeout(playRouteOnceStep, 680);
     }
 
     function playAnswerRoute() {
       const routeKeys = routeFromCallLog(true);
       if (routeKeys.length < 2) return;
-      api.open();
       stopRealtimeQueue();
       if (routeMode === 'manual') {
         currentRouteKeys = routeKeys;
@@ -339,12 +344,12 @@
         render();
         return;
       }
-      routeMode = 'loop';
+      routeMode = 'held';
       currentRouteKeys = routeKeys;
       drawRoute(currentRouteKeys);
-      currentRouteIndex = 0;
-      moveToRouteIndex(0);
-      routeTimer = setTimeout(loopRoute, 220);
+      moveToRouteIndex(routeKeys.length - 1);
+      lastMessage = `답변 경로 완료: ${labelForKey(currentRouteKeys[currentRouteIndex])}`;
+      render();
     }
 
     function manualStep(delta) {
@@ -354,7 +359,6 @@
         currentRouteKeys = routeKeys;
         drawRoute(currentRouteKeys);
       }
-      api.open();
       stopRealtimeQueue();
       routeMode = 'manual';
       const length = currentRouteKeys.length;
@@ -365,19 +369,18 @@
       return true;
     }
 
-    function resumeAutoRoute() {
+    function replayRouteFromStart() {
       const routeKeys = routeFromCallLog(true);
       if (routeKeys.length < 2 && currentRouteKeys.length < 2) return false;
-      api.open();
       stopRealtimeQueue();
-      routeMode = 'loop';
+      routeMode = 'replay';
       currentRouteKeys = routeKeys.length >= 2 ? routeKeys : currentRouteKeys;
       drawRoute(currentRouteKeys);
-      currentRouteIndex = Math.max(0, Math.min(currentRouteIndex, currentRouteKeys.length - 1));
-      moveToRouteIndex(currentRouteIndex);
-      lastMessage = '답변 경로 자동 재생을 다시 시작했습니다.';
+      currentRouteIndex = 0;
+      moveToRouteIndex(0);
+      lastMessage = '답변 경로를 처음부터 재생합니다.';
       render();
-      routeTimer = setTimeout(loopRoute, 220);
+      routeTimer = setTimeout(playRouteOnceStep, 220);
       return true;
     }
 
@@ -572,7 +575,6 @@
         currentRouteIndex = 0;
         realtimeSeenLength = 1;
         drawRoute(currentRouteKeys);
-        api.open();
         runner.classList.add('active');
         setRunnerPosition(pointForKey('user'), false);
         activeAgents = [];
@@ -613,7 +615,7 @@
     };
 
     toggle.addEventListener('click', () => api.toggle());
-    panel.querySelector('.agent-debug-play').addEventListener('click', () => resumeAutoRoute());
+    panel.querySelector('.agent-debug-play').addEventListener('click', () => replayRouteFromStart());
     panel.querySelector('.agent-debug-close').addEventListener('click', () => api.close());
     modal.querySelector('.agent-debug-modal-close').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (event) => {
