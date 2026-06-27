@@ -1,0 +1,1044 @@
+{
+  "base_url": "http://127.0.0.1:10002",
+  "synthetic_seed": 2026060801,
+  "db_seed": 2026060802,
+  "summary": {
+    "total": 20,
+    "passed": 19,
+    "failed": 1,
+    "all_pass": false
+  },
+  "results": [
+    {
+      "id": "S01",
+      "source": "synthetic",
+      "message": "해외 쇼핑몰에서 정품이라고 산 가방이 가품 같고 판매자가 답이 없어. 카드 결제 취소와 신고, 유사 사례 파일을 알려줘.",
+      "case_id": "1e21d5ea7b9a",
+      "stage": "guide",
+      "elapsed_sec": 11.36,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3A987f2dc1f78b728b450e8502/download.md",
+        "/api/casebook-files/casebook_case%3Aecmc_casebooks%3Ad76f43ce0f1247350a46c5a2/download.md",
+        "/api/casebook-files/casebook_case%3Aecmc_casebooks%3A09f1de00be1f29bbad002a2d/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_987f2dc1f78b728b450e8502.md\"",
+          "body_len": 1050,
+          "body_head": "# 정품이 의심되는 인터넷쇼핑몰에서 구입한 명품가방 계약 해제 요구\n\n- 사례 ID: casebook_case:kca_odr:987f2dc1f78b728b450e8502\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1001901383](https://www.kca.go.kr/odr/cm/cm/boardsDtl."
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_ecmc_casebooks_d76f43ce0f1247350a46c5a2.md\"",
+          "body_len": 1389,
+          "body_head": "# 제품 불량에 따른 수선비 지급요구 거부\n\n- 사례 ID: casebook_case:ecmc_casebooks:d76f43ce0f1247350a46c5a2\n- 출처: [사례집] 2021 전자거래분쟁조정사례집\n- 원문 링크: [https://usr.ecmc.or.kr/community/bbsView.do?board_type=ADJUSTMENT&board_seq=111&queryString=c2VhcmNoX3ZhbHVlPSZib"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_ecmc_casebooks_09f1de00be1f29bbad002a2d.md\"",
+          "body_len": 10144,
+          "body_head": "# 미배송으로 인한 물품대금 반환신청(휴대폰)\n\n- 사례 ID: casebook_case:ecmc_casebooks:09f1de00be1f29bbad002a2d\n- 출처: [사례집] 2018 전자거래분쟁조정사례집\n- 원문 링크: [https://usr.ecmc.or.kr/community/bbsView.do?board_type=ADJUSTMENT&board_seq=74&queryString=c2VhcmNoX3ZhbHVlPSZi"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**요약** 해외 쇼핑몰에서 정품으로 구매한 가방이 가품일 가능성이 있고, 판매자가 연락이 두절된 상황입니다. 카드 결제로 거래했기 때문에 사기 의심 신고가 가능하며, 경찰과 소비자원에 동시에 도움을 요청할 수 있습니다. 아직 증거를 확보했다면 신고를 통해 피해 회복 가능성을 높일 수 있습니다. --- **유사 사례** 해외 쇼핑몰에서 명품 가방을 정품으로 구매했지만, 받은 제품이 가품일 가능성이 있어 반품과 환불을 요청했으나 판매자가 거부한 사례. 소비자원 분쟁조정을 통해 전자상거래 소비자보호법에 따라 청약철회를 인정받고 환불을 받은 사례가 있습니다. 이처럼 정품 여부가 불확실하더라도 소비자는 일정 기간 내에 청약철회를 요구할 수 있습니다. --- **추천 기관과 이유** 이 사건은 온라인 사기 의심 거래이므로, **경찰청 사이버범죄 신고시스템(ECRM)** 에 사기죄로 신고하는 것이 우선입니다. 동시에 **한국소비자원(1372 소비자상담센터)** 에 문의하여 피해구제 신청을 준비할 수 있습니다. ECRM은 형사적 대응을 위한 신고처이며, 소비자원은 사업자와의 분쟁 해결을 위한 상담 및 조정을 지원합니다. --- **진행 계획(단계별)** 1. **경찰 사이버범죄 신고시스템(ECRM)에 온라인 신고 접수** → 본인이 직접 접속해 신고해야 하며, 대리 신고는 경찰서 방문 또는 국민신문고 이용이 필요합니다. 2. **신고 후 14일 이내 관할 경찰서 방문해 정식 접수 마무리** → 온라인 접수만으로는 사건이 정식 처리되지 않을 수 있으므로 반드시 방문이 필요합니다. 3. **한국소비자원(1372)에 상담 후 피해구제 신청 준비** → 사업자와 연락이 되지 않거나 폐업한 경우 피해구제에서 제외될 수 있으므로, 먼저 상담을 통해 가능성을 확인하세요. --- **준비 서류·증거** - 카드...",
+      "errors": []
+    },
+    {
+      "id": "S02",
+      "source": "synthetic",
+      "message": "중고나라에서 노트북을 산다고 210만원을 계좌이체했는데 판매자가 물건을 안 보내고 연락이 끊겼어. 신고 방법과 유사 사례 파일을 보여줘.",
+      "case_id": "d11e8dfac6eb",
+      "stage": "guide",
+      "elapsed_sec": 9.47,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": false,
+        "has_download_links": false,
+        "downloads_ok": false
+      },
+      "ok": false,
+      "download_links": [],
+      "downloads": [],
+      "artifact_count": 0,
+      "similar_artifact_count": 0,
+      "text_excerpt": "**요약** 중고나라에서 노트북을 사기당한 상황이군요. 계좌이체 후 연락이 끊겼다면, 이는 전형적인 온라인 사기 피해에 해당하며, 경찰 사이버범죄 신고시스템을 통해 신고할 수 있습니다. 피해 금액과 증거가 확보된다면 수사 및 환급 가능성은 충분히 검토될 수 있습니다. --- **유사 사례** 제공된 유사 사례집이나 과거 사용자 사례가 없어 구체적인 비교 사례를 안내드릴 수 없습니다. 다만, 중고거래 사기의 경우 대부분 경찰 신고를 통해 계좌 추적과 수사가 진행되며, 일부 사례에서는 피해금 회수가 이뤄진 바 있습니다. --- **추천 기관과 이유** 사기 피해는 **경찰청 사이버범죄 신고시스템(ECRM)** 에 신고하는 것이 가장 적절합니다. 이 시스템은 온라인 사기(중고거래 포함)에 대해 공식적으로 접수하고 수사 의뢰할 수 있는 유일한 경로. 본인만 온라인 신고가 가능하며, 가족 대리 신고는 경찰서 방문 또는 국민신문고를 이용해야 합니다. --- **진행 계획(단계별)** 1. **가장 시급한 조치: 사이버범죄 신고 접수** → **접수조건**: 본인이 직접 온라인 신고 가능 (대리 신고는 불가). → **접수방법**: [ECRM](:ecrm.police.go.kr) 접속 → ‘사기’ 유형 선택 → 본인 인증 후 피해 내용 입력. 2. **정식 접수 완료를 위해 14일 이내 관할 경찰서 방문** → 온라인 신고 후 임시 접수번호가 발급되지만, 14일 이내에 관할 경찰서를 방문해 정식 접수를 마쳐야 합니다. → 미방문 시 접수가 취소될 수 있으니 꼭 방문하세요. 3. **수사 진행 상황 확인** → 접수 후 ECRM 사이트에서 사건 진행 상황을 조회할 수 있습니다. → 수사 기간은 사안에 따라 달라질 수 있습니다. --- **준비 서류·증거** 다음 자료를 미리 준비하면 신고가 수월합니...",
+      "errors": []
+    },
+    {
+      "id": "S03",
+      "source": "synthetic",
+      "message": "온라인 강의 결제 후 바로 취소했는데 환불 불가 약관이라며 거부해. 신고나 조정 가능성과 유사 사례 다운로드가 필요해.",
+      "case_id": "5f3a96bc1790",
+      "stage": "out_of_scope",
+      "elapsed_sec": 29.47,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3A41f673f42359f3b16195970a/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3Aa062c0e9264b247f649d6e0a/download.md",
+        "/api/casebook-files/casebook_case%3Aecmc_casebooks%3Ad76f43ce0f1247350a46c5a2/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_41f673f42359f3b16195970a.md\"",
+          "body_len": 3390,
+          "body_head": "# 온라인 통신교육서비스 이용료 환급 요구\n\n- 사례 ID: casebook_case:kca_odr:41f673f42359f3b16195970a\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1000795785](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=000"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_a062c0e9264b247f649d6e0a.md\"",
+          "body_len": 3903,
+          "body_head": "# 온라인 강의 중도 해지에 따른 과다한 위약금 조정 요구\n\n- 사례 ID: casebook_case:kca_odr:a062c0e9264b247f649d6e0a\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1001137431](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_ecmc_casebooks_d76f43ce0f1247350a46c5a2.md\"",
+          "body_len": 1389,
+          "body_head": "# 제품 불량에 따른 수선비 지급요구 거부\n\n- 사례 ID: casebook_case:ecmc_casebooks:d76f43ce0f1247350a46c5a2\n- 출처: [사례집] 2021 전자거래분쟁조정사례집\n- 원문 링크: [https://usr.ecmc.or.kr/community/bbsView.do?board_type=ADJUSTMENT&board_seq=111&queryString=c2VhcmNoX3ZhbHVlPSZib"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** - 소비자·계약 분쟁 - 온라인 서비스 환불 거부 **핵심 쟁점** 온라인 강의 결제 후 즉시 취소를 요청했으나, 사업자가 ‘환불 불가 약관’을 근거로 환불을 거부하고 있습니다. 그러나 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조에 따르면, 디지털 콘텐츠의 경우 소비자가 청약철회를 할 수 없는 경우를 제외하고는 청약철회가 가능합니다. 또한 「약관의 규제에 관한 법률」 제6조 및 제9조에 따라 소비자에게 현저히 불리하거나 공정하지 않은 조항은 무효가 될 수 있습니다. 특히, 온라인 강의가 아직 제공되지 않았거나 수강이 개시되지 않았다면, 원칙적으로 전액 환불이 인정됩니다. **문의할 기관** - 한국소비자원 소비자상담센터 (1372) - 한국소비자원 공식 홈페이지: [공식 홈페이지 (분쟁조정 신청 및 유사 사례 검색 가능) **지금 할 일** 1. 한국소비자원 홈페이지에서 ‘온라인 강의 환불 거부’, ‘디지털 콘텐츠 청약철회’ 관련 유사 사례 검색 및 다운로드 2. 결제 영수증, 취소 요청 기록(채팅, 이메일 등), 사업자의 환불 거부 회신 내용을 캡처하여 증거 확보 3. 한국소비자원(1372)에 전화해 분쟁조정 절차 안내 및 상담 신청 4. 분쟁조정 신청서 작성 준비 (사실관계, 요구사항, 첨부자료 정리) 5. 사업자와의 추가 소통 시 모든 내용을 기록하고, 추후 증거로 활용할 수 있도록 보관 **증거·문서** - 결제 영수증 또는 카드 승인 내역 - 취소 요청 기록 (이메일, 채팅, 앱 내 메시지 등) - 사업자의 환불 거부 회신 - 서비스 이용 약관 중 환불 관련 조항 캡처본 - 한국소비자원에서 제공하는 유사 사례 보고서 또는 분쟁조정 사례 자료 **유의사항** - 사기로 단정하지 말고, 계약 조건 해석과 소비자 보호 규정 적용 여부를 중심으로 접근하세요 -...",
+      "errors": []
+    },
+    {
+      "id": "S04",
+      "source": "synthetic",
+      "message": "온라인 강의 이용권을 장기 계약했는데 중도해지를 거부하고 계속 결제 중이야. 환급 절차와 비슷한 사례 파일을 보여줘.",
+      "case_id": "63c0b343cd5b",
+      "stage": "out_of_scope",
+      "elapsed_sec": 27.2,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3Aa062c0e9264b247f649d6e0a/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A41f673f42359f3b16195970a/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A23549ef567891fb120f34bd4/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_a062c0e9264b247f649d6e0a.md\"",
+          "body_len": 3903,
+          "body_head": "# 온라인 강의 중도 해지에 따른 과다한 위약금 조정 요구\n\n- 사례 ID: casebook_case:kca_odr:a062c0e9264b247f649d6e0a\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1001137431](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_41f673f42359f3b16195970a.md\"",
+          "body_len": 3390,
+          "body_head": "# 온라인 통신교육서비스 이용료 환급 요구\n\n- 사례 ID: casebook_case:kca_odr:41f673f42359f3b16195970a\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1000795785](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=000"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_23549ef567891fb120f34bd4.md\"",
+          "body_len": 1548,
+          "body_head": "# 골프 6개월 이용권 중도해지 요구\n\n- 사례 ID: casebook_case:kca_odr:23549ef567891fb120f34bd4\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1001014310](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=000000"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** - 소비자분쟁 - 계약 해지 및 환불 거부 **핵심 쟁점** - 장기 온라인 강의 이용권 계약 중도해지 요청에 대한 사업자 거부 - 해지 의사 통보 후에도 자동 결제 지속 발생 - 환급 절차 및 유사 사례 요청 **문의할 기관** - 1372 소비자상담센터 공식 홈페이지 - 한국소비자원 (공식 홈페이지) **지금 할 일** 1. 계약 해지 의사 통보 (문자, 이메일, 채팅 등 증거 확보 가능한 방식으로) 2. 자동 결제 해지 요청 및 환불 절차 문의 (카드사 또는 PG사에 직접 요청) 3. 유사 사례 요청 및 처리 기준 확인 (한국소비자원 홈페이지에서 ‘온라인 강의 환불’ 검색) **증거·문서** 1. 계약서 또는 이용 약관 캡처본 2. 카드사 또는 PG사의 결제 내역 3. 해지 요청 기록 (문자, 이메일, 채팅 등) 4. 사업자의 거부 응답 기록 (거부 사유 포함) 5. 환불 요청 기록 및 처리 결과 **유의사항** - 사기로 단정하지 말고 소비자분쟁 절차로 접근하세요. 사기 정황이 없는 경우 사기 신고보다는 소비자분쟁 절차가 더 적절합니다. - 환급은 보장되지 않으며, 사업자의 응답 여부와 조정 기관의 판단에 따라 절차가 달라질 수 있습니다. - 계약 해지 및 환불은 사업자 동의 또는 한국소비자원 등의 조정이 필요할 수 있습니다. - 모든 소통은 기록으로 남기고, 공식 경로를 통해 요청하세요. - 유사 사례는 한국소비자원 홈페이지에서 ‘온라인 강의 환불’로 검색하여 확인할 수 있습니다. - 개인정보는 마스킹하여 제출하세요. ※ 참고: 온라인 강의 장기 계약 중도해지 및 환불은 소비자분쟁해결기준에 따라 처리됩니다. 사업자가 정당한 사유 없이 해지를 거부할 경우, 한국소비자원에 분쟁조정을 신청할 수 있습니다. 유사 사례는 공식 자료에서 확인 가능하며, 요청 시 ‘계약 해지...",
+      "errors": []
+    },
+    {
+      "id": "S05",
+      "source": "synthetic",
+      "message": "이사 업체가 계약 당일 오지 않아서 추가 비용이 생겼어. 사기인지 소비자분쟁인지, 유사 사례 파일과 함께 알려줘.",
+      "case_id": "c63e7fb44641",
+      "stage": "out_of_scope",
+      "elapsed_sec": 13.92,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3A83e9ef9ec536fde3ec4fe8e5/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A3345ec406aaa228a61213c94/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3Aaad7a42ec733494f9216a3fe/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_83e9ef9ec536fde3ec4fe8e5.md\"",
+          "body_len": 3364,
+          "body_head": "# 운송 계약 불이행에 따른 손해배상 요구\n\n- 사례 ID: casebook_case:kca_odr:83e9ef9ec536fde3ec4fe8e5\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1001137357](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=000"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_3345ec406aaa228a61213c94.md\"",
+          "body_len": 2471,
+          "body_head": "# 이사계약 불이행에 따른 손해배상 요구\n\n- 사례 ID: casebook_case:kca_odr:3345ec406aaa228a61213c94\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1001206911](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=0000"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_aad7a42ec733494f9216a3fe.md\"",
+          "body_len": 3258,
+          "body_head": "# 추가 운임 요구로 계약이 파기된 포장이사 손해배상 요구\n\n- 사례 ID: casebook_case:kca_odr:aad7a42ec733494f9216a3fe\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1001277244](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** - 이사 업체가 계약 당일 미이행으로 인한 추가 비용은 사기 신고 대상이 아닌 소비자분쟁으로, 이사 서비스 계약 불이행 및 계약 조건 위반에 해당합니다. **핵심 쟁점** - 이사 업체가 계약 당일 미이행으로 인해 추가 비용이 발생한 점은 계약 위반에 해당하며, 이는 사기보다는 소비자분쟁으로 판단됩니다. - 추가 비용의 정당성 여부는 업체의 사전 고지 여부, 계약서상 이행 조건, 실제 발생한 비용의 타당성에 따라 달라질 수 있습니다. - 유사 사례에서는 계약 당일 미이행 시 소비자가 부담한 추가 비용에 대해 한국소비자원이 일부 또는 전액 환급을 권고한 사례가 있습니다. - 업체의 책임 사유가 명확하더라도, 피해 구제를 위해서는 서면 자료와 증거 확보가 필수적입니다. **문의할 기관** - 1372 소비자상담센터: 소비자분쟁 상담 및 피해구제 신청을 위한 공식 창구로, 유사 사례 안내와 조정 신청 절차를 안내받을 수 있습니다. - 한국소비자원: 소비자분쟁조정위원회를 통해 계약 불이행, 추가 비용 부담에 대한 분쟁에 대해 조정 신청이 가능하며, 유사 사례 기반의 권고안을 제공합니다. **지금 할 일** 1. 서면 이의제기 및 자료 요청: 이사 업체에 계약 당일 미이행 사실과 추가 비용 발생을 서면(이메일 또는 문자)으로 이의 제기하고, 비용 내역과 계약서 사본을 요청하세요. 2. 상담 및 분쟁조정 신청: 1372 또는 한국소비자원에 상담 후, 소비자분쟁조정 신청서를 제출하여 조정을 요청하세요. 3. 불복 시 법률상담: 조정 결과에 불복할 경우, 법률구조공단 또는 지역 법률상담소를 통해 법적 대응 가능성을 검토하세요. **증거·문서** - 이사 계약서 또는 견적서 사본 - 이사 업체가 계약 당일 미이행한 사실을 입증할 수 있는 통화 기록 또는 메시지 - 추가 비용이 발생한 내역...",
+      "errors": []
+    },
+    {
+      "id": "S06",
+      "source": "synthetic",
+      "message": "예전에 쓰던 전화번호로 채권추심 문자가 다른 사람에게 갔다고 해. 개인정보 문제인지, 어디에 신청하고 유사 사례를 받을 수 있는지 알려줘.",
+      "case_id": "a400038a5d19",
+      "stage": "out_of_scope",
+      "elapsed_sec": 20.89,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Aprivacy_casebooks%3A73256195567292f2d0efa343/download.md",
+        "/api/casebook-files/casebook_case%3Aprivacy_casebooks%3A6d97e26fe7b971f4c9ce0c3f/download.md",
+        "/api/casebook-files/casebook_case%3Aprivacy_casebooks%3Af90aa7fb2af300f0780a4021/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_privacy_casebooks_73256195567292f2d0efa343.md\"",
+          "body_len": 1696,
+          "body_head": "# 채권추심을 위해 신청인 명의가 아닌 자의 연락처로 추심 통지한 것에 대한 손해배상 등 요구\n\n- 사례 ID: casebook_case:privacy_casebooks:73256195567292f2d0efa343\n- 출처: 2023 개인정보 분쟁조정 사례집\n- 원문 링크: [http://www.privacy.go.kr/front/bbs/bbsView.do?bbsNo=BBSMSTR_000000000048&bbscttNo=207"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_privacy_casebooks_6d97e26fe7b971f4c9ce0c3f.md\"",
+          "body_len": 891,
+          "body_head": "# 상담 시 이용한 휴대전화 번호를 동의 없이 채권추심회사에 제공한 것에 대한 손해배상 요구\n\n- 사례 ID: casebook_case:privacy_casebooks:6d97e26fe7b971f4c9ce0c3f\n- 출처: 2022 개인정보 분쟁조정사례집\n- 원문 링크: [http://www.privacy.go.kr/front/bbs/bbsView.do?bbsNo=BBSMSTR_000000000048&bbscttNo=20526"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_privacy_casebooks_f90aa7fb2af300f0780a4021.md\"",
+          "body_len": 3097,
+          "body_head": "# 개인정보 유출에 따른 손해배상 등 요구\n\n- 사례 ID: casebook_case:privacy_casebooks:f90aa7fb2af300f0780a4021\n- 출처: 2024 개인정보 분쟁조정 사례집\n- 원문 링크: [http://www.privacy.go.kr/front/bbs/bbsView.do?bbsNo=BBSMSTR_000000000048&bbscttNo=20898](http://www.privacy.go.kr/"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** - 개인정보 유출 및 채권추심 과정에서의 제3자 정보 노출로 인한 개인정보 침해 **핵심 쟁점** - 채권추심 문자가 본인이 사용하지 않는 제3자의 연락처로 수신된 정황 - 개인정보 처리자(금융기관 또는 채권추심 업체)의 개인정보 유출 또는 제3자 제공 여부 - 개인정보 보호법 위반 가능성 및 정보주체의 권리 행사 가능성 - 정보주체가 직접 신청해야 하며, 본인이 정보주체가 아닐 경우 위임장 또는 명의자 확인 필요 **문의할 기관** - 개인정보분쟁조정위원회: 개인정보 유출, 부당한 제공, 제3자 노출 등에 대한 조정 신청 가능 - 개인정보보호위원회: 개인정보 침해 신고 및 정책 안내 - 한국소비자원: 소비자 피해 구제 및 상담 지원 (관련 민원 접수 가능) **지금 할 일** 1. **정보주체 여부 확인**: 본인이 해당 개인정보(전화번호)의 정보주체인지 확인. 정보주체가 아닐 경우, 명의자에게 직접 문의하거나 위임장. 2্঒. **증거 확보**: 채권추심 문자 캡처본, 수신 시점, 해당 기관에 문의한 기록, 개인정보 유출 관련 대화 내역 등을 수집. 3. **개인정보분쟁조정위원회에 조정 신청**: 개인정보분쟁조정위원회 홈페이지에서 조정 신청서 작성 및 증거자료 제출. 4. **결과에 따른 조치**: 조정 성립 시 시정 권고, 손해배상 청구 등 후속 조치 이행. **증거·문서** - 채권추심 문자 캡처본 (개인정보 노출 여부 확인) - 개인정보 유출 관련 문의 기록 (해당 기관 또는 고객센터) - 개인정보분쟁조정위원회 조정 신청서 초안 - 정보주체 확인 자료 (본인 명의 확인 가능한 신분증 사본 등) - 위임장 (정보주체가 아닐 경우, 명의자로부터 위임받은 경우) **유의사항** - 개인정보분쟁조정위원회의 조정 결과는 법적 강제력이 없으며, 상대방이 응하지 않으면 소송으...",
+      "errors": []
+    },
+    {
+      "id": "S07",
+      "source": "synthetic",
+      "message": "병원 수술 후 부작용이 생겼는데 설명을 제대로 못 들은 것 같아. 신고 가능 기관과 유사 사례 다운로드 파일을 알려줘.",
+      "case_id": "f4c8b8b61e13",
+      "stage": "out_of_scope",
+      "elapsed_sec": 31.94,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3Ac040eb4c087546a93dbba899/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A53a05f2927ad87b5dc73c0c1/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A1c2a7a562e6006da4d7f50c1/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_c040eb4c087546a93dbba899.md\"",
+          "body_len": 2518,
+          "body_head": "# 다초점 백내장 수술 후 부작용 발생에 따른 손해배상 요구\n\n- 사례 ID: casebook_case:kca_odr:c040eb4c087546a93dbba899\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1003010178](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_53a05f2927ad87b5dc73c0c1.md\"",
+          "body_len": 1179,
+          "body_head": "# 임플라논 삽입술 후 통증으로 제거 수술을 받은 사례\n\n- 사례 ID: casebook_case:kca_odr:53a05f2927ad87b5dc73c0c1\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1002688168](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdI"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_1c2a7a562e6006da4d7f50c1.md\"",
+          "body_len": 1410,
+          "body_head": "# 정상 작동하지 않는 다운로드 게임 콘텐츠에 대한 환급 요구\n\n- 사례 ID: casebook_case:kca_odr:1c2a7a562e6006da4d7f50c1\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1003639595](https://www.kca.go.kr/odr/cm/cm/boardsDtl.d"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** - 의료 분쟁 - 환자 권리 침해 의심 **핵심 쟁점** - 수술 후 부작용 발생 - 수술 전 충분한 설명을 받지 못한 것으로 보임 - 의료기관의 정보 제공 의무 위반 가능성 - 진료기록 및 동의서 미비로 인한 입증 어려움 **문의할 기관** - 한국의료분쟁조정중재원: 주사제 투약 오류, 수술·시술 후 후유증, 설명의무 위반, 진료상 과실 여부를 조정·중재 신청할 수 있는 우선 기관입니다. - 병원 원무과·의무기록팀·민원 창구: 진료기록 사본, 투약·처방 기록, 사고 경위와 배상책임보험 처리 여부를 서면으로 확인할 곳입니다. - 대한법률구조공단 132: 조정이 성립하지 않거나 손해배상 소송 검토가 필요할 때 진료기록과 조정자료를 들고 법률상담을 받을 수 있습니다. **지금 할 일** 1. 병원에 진료기록 사본, 처방·투약 기록, 간호기록, 사고경위서, 수술동의서가 있으면 그 사본, 진료비 영수증을 서면으로 요청하세요. 2. 화상·흉터 사진, 후유장해 또는 흉터 소견서, 치료비 내역을 붙여 병원 민원 창구에 치료비·향후치료비·위자료 배상 요구와 보험 처리 가능 여부를 서면으로 문의하세요. 3. 답변이 불충분하면 한국의료분쟁조정중재원에 조정 신청을 하고, 진료상 과실·설명의무 위반·손해와의 인과관계를 항목별로 정리하세요. 4. 조정이 성립하지 않으면 조정자료와 진료기록을 정리해 대한법률구조공단 132 또는 의료전문 변호사 상담으로 민사상 손해배상 가능성을 검토하세요. **증거·문서** - 진료 기록 사본 (발급일·누락 여부 기록) - 수술 동의서 및 설명서 (미제공 시 요청 기록 포함) - 부작용 발생 시점 기록 (일기, 사진, 병원 방문 기록) - 병원과의 통화 또는 상담 내역 (날짜·내용·담당자 기록) - 유사 사례 다운로드 파일 (의료분쟁조정중재원 제공) **유** -...",
+      "errors": []
+    },
+    {
+      "id": "S08",
+      "source": "synthetic",
+      "message": "성형외과에서 시술을 받았는데 결과가 광고와 다르고 피부 손상이 생겼어. 이게 사기인지, 어디에 문의할지, 비슷한 사례 파일을 줘.",
+      "case_id": "9e4bdcd3c1b0",
+      "stage": "out_of_scope",
+      "elapsed_sec": 27.8,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3A9397cc88e7624f352610985e/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A28778a776462e55884ccb237/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A23dd8792c4a6ec9a5e3e7b2a/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_9397cc88e7624f352610985e.md\"",
+          "body_len": 802,
+          "body_head": "# [성형외과] 쌍꺼풀 수술 후 재수술\n\n- 사례 ID: casebook_case:kca_odr:9397cc88e7624f352610985e\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1001145888](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=0000000"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_28778a776462e55884ccb237.md\"",
+          "body_len": 727,
+          "body_head": "# [성형외과] 효과 없는 레이저 시술에 대한 피해보상 가능 여부\n\n- 사례 ID: casebook_case:kca_odr:28778a776462e55884ccb237\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1000757144](https://www.kca.go.kr/odr/cm/cm/boardsDtl.d"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_23dd8792c4a6ec9a5e3e7b2a.md\"",
+          "body_len": 1032,
+          "body_head": "# [신용카드] 성형외과 폐업에 따른 항변권 행사 가능 여부\n\n- 사례 ID: casebook_case:kca_odr:23dd8792c4a6ec9a5e3e7b2a\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1001788665](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?b"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** - 의료서비스 분쟁 - 소비자 피해 신고 **핵심 쟁점** - 광고된 시술 결과와 실제 시술 결과 간의 차이 - 시술 후 발생한 피부 손상 여부 및 의료기관의 책임 소재 - 의료기관의 설명의무 및 정보 제공 미흡 가능성 **문의할 기관** - 한국소비자원 1372 소비자상담센터 (국번 없이 1372) - 한국의료분쟁조정중재원 (의료분쟁 전문 조정 기관) - 공정거래위원회 (허위·과장 광고 신고 가능) **지금 할 일** 1. 시술 전후 사진(날짜 포함), 병원 광고 캡처본 또는 홍보물 사본, 진료비 영수증을 즉시 확보하세요. 2. 병원에 서면으로 시술 결과 불만과 피부 손상에 대한 설명을 요청하세요. 3. 1372 소비자상담센터에 전화해 상담을 받고, 조정 신청 절차를 안내받으세요. 4. 한국의료분쟁조정중재원 공식 홈페이지공식 홈페이지 ‘의료분쟁 조정 신청’ 방법을 확인하세요. 5. 피부 손상이 확인된다면 피부과 전문의 소견서를 발급받으세요. 6. 병원과의 통화 기록, 메시지 내역 등 모든 소통 기록을 보관하세요. **증거·문서** - 시술 전후 사진 (날짜 포함) - 병원 광고물 캡처본 또는 홍보물 사본 - 진료비 영수증 및 계약서 - 병원과의 통화 기록 또는 메시지 내역 - 피부 손상 관련 진단서 또는 피부과 전문의 소견서 **유의사항** - ‘사기’로 단정하기보다는 ‘광고와 다름’과 ‘의료 과실 가능성’으로 표현하는 것이 절차상 유리합니다. - 병원에 직접 항의할 경우, 서면으로 요청 내용을 남기고 회신을 보관하세요. - 조정이나. 모든 상담 내용은 기록하고, 필요 시 요청서 초안을 작성해 제출할 수 있습니다. ※ 요청서 초안 항목 예시 – 성명, 연락처, 시술 일자, 병원명, 광고 내용 요약, 실제 결과와의 차이, 피부 손상 설명, 요청 사항(조정 신청 또는 설명...",
+      "errors": []
+    },
+    {
+      "id": "S09",
+      "source": "synthetic",
+      "message": "보험사가 예전에 받은 약 처방을 고지하지 않았다고 보험금을 거절했어. 신고 가능한지와 비슷한 분쟁 사례 파일을 보고 싶어.",
+      "case_id": "3635efde3ea1",
+      "stage": "out_of_scope",
+      "elapsed_sec": 18.44,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3A97b3fe7df728f4f0877282ff/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3Aa606c2089d4fdcb4d7333700/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3Ad9602ede75921fcaeed59afd/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_97b3fe7df728f4f0877282ff.md\"",
+          "body_len": 3856,
+          "body_head": "# 고지의무 위반을 이유로 거절된 보험금 등 지급 요구\n\n- 사례 ID: casebook_case:kca_odr:97b3fe7df728f4f0877282ff\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1000671518](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?br"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_a606c2089d4fdcb4d7333700.md\"",
+          "body_len": 2165,
+          "body_head": "# 피보험자의 고지의무 위반과 보험사의 약관 설명의무 위반 경합\n\n- 사례 ID: casebook_case:kca_odr:a606c2089d4fdcb4d7333700\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1000506990](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_d9602ede75921fcaeed59afd.md\"",
+          "body_len": 2079,
+          "body_head": "# 고지의무 위반과 인과관계 없는 암환자에 사망 보험금 지급 거부\n\n- 사례 ID: casebook_case:kca_odr:d9602ede75921fcaeed59afd\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1000504935](https://www.kca.go.kr/odr/cm/cm/boardsDtl.d"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** **핵심 쟁점** - 보험사가 질문표에 기재된 과거 약 처방 이력을 고지하지 않았다는 이유로 보험금 지급을 거절한 점 - 고지의무 위반 여부 판단 시 질문표의 구체적 질문 범위, 치료 시기, 보험사고와의 인과관계, 해당 정보가 ‘중요한 사항’에 해당하는지 여부가 쟁점이 됨 - 보험사가 보험금 거절 시 서면으로 구체적인 사유를 제시했는지 여부 - 보험사의 해지권 또는 보험금 거절 의사 표시가 법정 기간 내에 이루어졌는지 여부 **문의할 기관** - 금융감독원 분쟁조정센터: 보험 고지의무 위반 및 보험금 지급 거절과 관련된 분쟁은 금융감독원 분쟁조정센터(1332) 또는 공식 사이트를 통해 분쟁조정 신청이 가능합니다 **지금 할 일** 1. 보험사에 서면으로 이의 제기: 보험금 거절 사유에 대한 구체적인 설명을 서면으로 요청하세요. 질문표의 질문 범위, 치료 시기, 보험사고와의 인과관계 등을 포함해 이의를 제기하고, 보험사의 답변을 서면으로 받으세요. 2. 금융감독원에 분쟁조정 신청: 금융감독원 분쟁조정센터에 분쟁조정 신청서를 제출하세요. 질문표 사본, 보험약관, 보험금 지급 거절 통지서, 관련 진료기록 등을 첨부하세요. 조정 신청은 보험사의 서면 거절 통지를 받은 후 3개월 이내에 하는 것이 유리합니다. 3. 조정 결과에 불복 시 법률상담: 분쟁조정 결과에 불복할 경우, 대한법률구조공단(132) 또는 변호사에게 상담하여 소송 등 법적 절차를 검토하세요. **증거·문서** - 보험 가입 시 제출한 질문표 사본 - 보험사가 보험금 지급을 거절한 서면 통지서 - 과거 약 처방 관련 진료기록 또는 처방전 사본 - 보험약관 중 고지의무 및 보험금 지급 조건 관련 조항 - 보험사와의 통화 또는 이메일 기록 - 보험금 청구서 및 청구 일자 확인 자료 - 분쟁조정 신청서 초안: - 제목:...",
+      "errors": []
+    },
+    {
+      "id": "S10",
+      "source": "synthetic",
+      "message": "검찰이라고 전화가 와서 안전계좌라며 210만원을 이체했어. 방금 사기 같다는 생각이 들었는데 지금 해야 할 일과 유사 사례가 필요해.",
+      "case_id": "8e5881582c2e",
+      "stage": "guide",
+      "elapsed_sec": 10.48,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3A98e70a8e55a9b2e3d36b63e0/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3Af901cf3806b7bbc50914b391/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3Ae52ed59176d5a2f71e101bfd/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_98e70a8e55a9b2e3d36b63e0.md\"",
+          "body_len": 1113,
+          "body_head": "# 전화사기에 속아 이체한 예금 반환 요구\n\n- 사례 ID: casebook_case:kca_odr:98e70a8e55a9b2e3d36b63e0\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1000926143](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_f901cf3806b7bbc50914b391.md\"",
+          "body_len": 963,
+          "body_head": "# 메신저피싱 피해에 대한 전화금융사기 보험금 지급 요구\n\n- 사례 ID: casebook_case:kca_odr:f901cf3806b7bbc50914b391\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1003071689](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brd"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_e52ed59176d5a2f71e101bfd.md\"",
+          "body_len": 3086,
+          "body_head": "# 항공편 지연으로 인한 손해배상 요구\n\n- 사례 ID: casebook_case:kca_odr:e52ed59176d5a2f71e101bfd\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1001871627](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**요약** 검찰을 사칭한 보이스피싱으로 210만 원을 계좌이체한 사건입니다. 아직 계좌 이체 후 시간이 짧다면, 즉시 지급정지를 신청해 돈을 되찾을 가능성이 있습니다. 경찰 신고와 금융기관의 피해구제 절차를 함께 진행하는 것이 중요합니다. --- **유사 사례** 전화사기에 속아 550만 원을 이체한 사례에서, 예금주는 동의하지 않으면 반환이 어렵다고 했지만, 사법당국에 신고해 수사가 진행되면서 일부 환급이 이뤄진 사례가 있습니다. 이처럼 보이스피싱은 즉시 대응할수록 회복 가능성이 높아집니다. --- **추천 기관과 이유** 1. **경찰청 사이버범죄 신고시스템(ECRM)** – 사기 범죄 신고와 수사 의뢰가 가능합니다. 2. **금융감독원 / 거래은행** – 보이스피싱 피해 시 계좌 지급정지와 환급 절차를 신청할 수 있습니다. 이 두 기관 모두 보이스피싱 피해에 대해 공식적으로 대응하고 있으며, 신고 후 절차에 따라 환급 가능성이 있습니다. --- **진행 계획(단계)** 1. **가장 시급: 거래은행 콜센터 또는 112에 전화해 사기이용계좌 지급정지 신청** → 이체 후 3영업일 이내에 신청해야 지급정지가 유지됩니다. 2. **경찰청 사이버범죄 신고시스템(ecrm.police.go.kr)에서 온라인 신고** → 본인만 가능하며, 이체 내역, 대화 캡처 등을 첨부합니다. 0 3. **경찰서 방문 시 ‘사건사고사실확인원’ 발급 요청** → 이후 금융감독원에 피해구제신청서를 제출할 때 필요합니다. 4. **지급정지 신청일로부터 3영업일 이내에 금융감독원에 피해구제신청서 제출** → 사건사고사실확인원과 함께 제출해야 합니다. --- **준비 서류·증거** - 계좌이체 내역 (은행 앱 또는 통장 사본) - 상대방과의 대화 캡처 (전화 내용, 문자, 메신저 등) - 사기 전화를 받은 시점과...",
+      "errors": []
+    },
+    {
+      "id": "D01",
+      "source": "db_sample",
+      "db_id": "casebook_case:privacy_casebooks:a7c8eb97c47570b909f963db",
+      "title": "피신청인이 동의 없이 쌍거풀 흉터시술의 전·후 사진을 홍보용으로 활용한 것에 대한 손해배상 등 요구",
+      "message": "피신청인이 동의 없이 쌍거풀 흉터시술의 전·후 사진을 홍보용으로 활용한 것에 대한 손해배상 등 요구 문제로 도움 받고 싶어요. 제 사건으로 봐 주세요.\n\n[제가 겪은 일]\n\u0007신청인은 피신청인이 운영하는 병원에서 1년 3개월 동안 쌍거풀 흉터 제거 시술을 5회 받았던 자이다. \u0007신청인은 피신청인이 동의 없이 자신의 쌍거풀 흉터시술의 전후 사진을 병원책자에 담아 대기실에 비치한 것에 대하여 삭제를 요청하여 삭제완료를 회신받았다. \u0007그러나 신청인은 피신청인이 재차 홈페이지*에 게시하여 홍보용으로 활용하였다고 주장하며, 피신청인이 동의 없이 쌍거풀 흉터시술의 전후 사진을 홍보용으로 활용한 것에 대하여 손해배상 등 요구하는 분쟁조정을 신청하였다. * \u0007피신청인은 홈페이지 리뉴얼 관련 마케팅업체에 기존의 치료 사례 사진들을 전달하는 과정에서 삭제되어야 할 신청인의 사진까지 부주의로 제공하여 게시하게 함. 2. 합의 결과 \u0007피신청인이 신청인에게 사과하며 합의금을 지급하고 재발방지**를 약속하자, 신청인이 이를 수락하여 조정 합의로 사건을 종결하였다. ** \u0007피신청인은 개인정보의 수집·이용 동의서 개선, 개인정보 보호교육 강화, 삭제자료에 대한 명확한 표시 시스템 도입 같은 개인정보 관리시스템 강화 등 재발 방지 대책을 마련할 것을 약속함. Ⅰ. 정보주체의 동의 없는 개인정보의 수집·이용\n\n[서로의 주장과 쟁점]\n\n\n[비슷한 조정 결과]\n\n\n지금 문의할 기관, 해야 할 일, 준비할 증거, 유사 사례 소개와 다운로드 파일을 알려주세요.",
+      "case_id": "9651ef391a5c",
+      "stage": "out_of_scope",
+      "elapsed_sec": 37.32,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Aprivacy_casebooks%3Aa7c8eb97c47570b909f963db/download.md",
+        "/api/casebook-files/casebook_case%3Aprivacy_casebooks%3A56b825790591fb1140a0b9a9/download.md",
+        "/api/casebook-files/casebook_case%3Aprivacy_casebooks%3A4076fa89da35d0460ed8e5b9/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_privacy_casebooks_a7c8eb97c47570b909f963db.md\"",
+          "body_len": 967,
+          "body_head": "# 피신청인이 동의 없이 쌍거풀 흉터시술의 전·후 사진을 홍보용으로 활용한 것에 대한 손해배상 등 요구\n\n- 사례 ID: casebook_case:privacy_casebooks:a7c8eb97c47570b909f963db\n- 출처: 2024 개인정보 분쟁조정 사례집\n- 원문 링크: [http://www.privacy.go.kr/front/bbs/bbsView.do?bbsNo=BBSMSTR_000000000048&bbscttN"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_privacy_casebooks_56b825790591fb1140a0b9a9.md\"",
+          "body_len": 607,
+          "body_head": "# 성형시술 전·후 사진을 홍보용 SNS에 게재한 것에 대한 손해배상 및 재발방지 요구\n\n- 사례 ID: casebook_case:privacy_casebooks:56b825790591fb1140a0b9a9\n- 출처: 2024 개인정보 분쟁조정 사례집\n- 원문 링크: [http://www.privacy.go.kr/front/bbs/bbsView.do?bbsNo=BBSMSTR_000000000048&bbscttNo=20898]("
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_privacy_casebooks_4076fa89da35d0460ed8e5b9.md\"",
+          "body_len": 874,
+          "body_head": "# 동의 없이 이마흉터 시술 전·후사진을 홈페이지에 게시한 것에 대한 손해배상 등 요구\n\n- 사례 ID: casebook_case:privacy_casebooks:4076fa89da35d0460ed8e5b9\n- 출처: 2022 개인정보 분쟁조정사례집\n- 원문 링크: [http://www.privacy.go.kr/front/bbs/bbsView.do?bbsNo=BBSMSTR_000000000048&bbscttNo=20526](h"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** - 개인정보 무단 활용 분쟁 (의료기관 홍보용 사진 무단 게시) **핵심 쟁점** - 병원이 환자의 쌍거풀 흉터 제거 시술 전후 사진을 동의 없이 병원 책자와 홈페이지에 게시하여 개인정보를 무단 활용한 행위 - 삭제 요청 후에도 재게시된 점에서 개인정보 보호법상 ‘이용 목적 외 이용’ 및 ‘정보주체의 권리 침해’ 쟁점 발생 - 과거 유사 사례에서 병원 측이 마케팅 업체에 자료를 전달하는 과정에서 부주의로 사진이 게시된 경우, 개인정보 관리 시스템 미비로 인해 분쟁조정에서 병원 측에 책임이 인정된 사례 존재 지적 **문의할 기관** - 개인정보분쟁조정위원회: 개인정보 수집·이용, 제3자 제공, 손해배상 요구를 조정 신청할 수 있는 우선 기관입니다. - 개인정보보호위원회: 개인정보 처리 절차 위반이나 침해 중지·시정이 필요할 때 진정 또는 신고를 검토할 수 있습니다. - 해당 기관 개인정보보호책임자: 처리 근거와 이용·제공 내역을 먼저 서면으로 요구할 창구입니다. **지금 할 일** 1. 개인정보가 언제, 어떤 목적으로, 누구에게 이용·제공됐는지 처리 내역과 근거를 서면으로 요청하세요. 2. 동의서, 고지문, 통화·문자 기록, 피해 자료를 모아 개인정보분쟁조정위원회 또는 개인정보보호위원회에 제출하세요. 3. 적법한 업무 수행 또는 처리위탁으로 볼 사정이 있으면 기각될 수 있으므로, 목적 외 이용이나 동의 누락을 자료로 구분해 주장하세요. **증거·문서** 1. 홈페이지 게시 캡처본 (날짜 및 URL 포함) 2. 병원 책자 내 사진 또는 비치 사실 확인 자료 (사진 촬영 시점 확인 가능 시) 3. 삭제 요청 메일 또는 문자 기록 (요청 일자 및 회신 내용 포함) 4. 시술 기록 또는 진료 내역서 (사진 촬영 사실 입증용) 5. 개인정보 수집·이용 동의서 미제공 또는 미제공 증거...",
+      "errors": []
+    },
+    {
+      "id": "D02",
+      "source": "db_sample",
+      "db_id": "casebook_case:kca_odr:7ffadb84c9743e5add57b46f",
+      "title": "보험계약 내용 확인 요구",
+      "message": "보험계약 내용 확인 요구 문제로 도움 받고 싶어요. 제 사건으로 봐 주세요.\n\n[제가 겪은 일]\n신청인은 1996. 9. 11. 피신청인과 개인연금저축 ○○○○연금보험(부부형) 계약을 체결하여 유지하던 중 2010. 9. 29. 보장내용은 동일하되 보험료 납입기간을 변경하고 피신청인으로부터 보험증권을 재발행 받아 보니, 종피보험자(배우자)의 사망보험금이 기존 증권에는 ′주계약보험가입금액(2,400만 원)의 25%(600만 원)×15회`이었으나 재발행된 증권에는 ′주계약보험가입금(2,400만 원)의 15%(360만 원)×15회`로 감액되어 있어 이의제기한바, 피신청인이 종전 발행된 보험증권은 착오로 과다 기재된 것이라고 함.\n\n[서로의 주장과 쟁점]\n가. 신청인(소비자) 신청인은 재발행된 보험증권에 기재된 종피보험자의 사망보험금이 기존 보험증권과 상이한바, 향후 보험사고 발생 시 기존 보험증권에 기재된 금액(주계약보험가입금액의 25%×15회)대로 사망보험금을 지급해 줄 것을 요구하고, 만약 불가능하다면 지금까지 10여년간 기존 보험증권 기재내용대로 사망보험금이 지급될 것임을 믿고 보험금을 납부한 데 따른 정신적 손해배상을 요구함. 나. 피신청인(사업자) 피신청인은 신청인이 주장하는 보험증권은 가입당시인 1996년도에 발행된 증권이 아니라 1998년도에 재발행된 것으로서 이 사건 보험약관의 배우자특약 보험금지급기준상 보험가입금액(3,000만원)의 10%(300만원)를 15년간 지급하는 것으로 명시되어 있고, 새로 발행된 증권에도 주계약가입금액을 예시로 해서 실제 배우자특약보험 가입금액(3,600만원)의 10%(360만원)에 상당하는 주계약가입금액(2,400만원)의 15%(360만원)로 명시되어 있으며, 보험증권은 증거증권에 불과하여 보험계약의 내용을 증거증권의 형식에만 의존하여 해석하는 것은 온당하지 않고 계약당사자들의 의사와 계약체결에 이르게 된 사정 및 보험계약 청약서 및 보험약관 등 보험관련 문서들의 기재 등을 함께 고려하여야 하므로 신청인의 요구를 받아들일 수 없다고 주장함.\n\n[비슷한 조정 결과]\n가. 사실 관계 (1) 상품 내용 o 상품명 : 개인연금저축 ○○○○연금보험 o 계약자 : 문○○(신청인) - 주피보험자 : 문○○(신청인) - 종피보험자 : 정○○(배우자) o 계약일 : 1996. 9. 11. o 수익자 : 문○○(만기, 퇴직, 입원, 장해), 법정상속인(사망) o 월보험료 : 금 108,740원(기존 94,480원) o 최종납월 : 2010. 11.(171회납) o 연금개시 : 2032. 9. 11.(65세) o 주계약 : 가입금액 2,400만 원 o 특약보험 : 입원특약(1,000만 원), 배우자입원(1,000만 원), 배우자특약(3,600만 원), 노후입원(1,000만 원), 암보장(1,000만 원) (2) 사건 진행 경과 o 1996. 9. 11. : 개인연금저축 ○○○○ 보험 계약 o 2005. 10. 31. : 입원보험금 수령(60,000원) o 2010. 9. 29. : 보험료 납입기간 변경(20년납) ※ 변경전·후 보험료 : 94,480원/108,740원 (3) 사망보험금(증권 표기 내용) o 계약당시 발행한 보험증권과 보험료납입 변경후 발행한 증권에 의하면 사망시 주계약보험가입금액(2,400만원)을 기준으로, - 주피보험자의 경우 1)50세미만 15%(360만 원)×15회, 2) 50세 이후 25%(600만 원...\n\n지금 문의할 기관, 해야 할 일, 준비할 증거, 유사 사례 소개와 다운로드 파일을 알려주세요.",
+      "case_id": "b33d9559774c",
+      "stage": "out_of_scope",
+      "elapsed_sec": 25.12,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3A7ffadb84c9743e5add57b46f/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A56f37de71276ab8dbd59ed92/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3Af74e7714c4d8f6bf7ba04c23/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_7ffadb84c9743e5add57b46f.md\"",
+          "body_len": 3314,
+          "body_head": "# 보험계약 내용 확인 요구\n\n- 사례 ID: casebook_case:kca_odr:7ffadb84c9743e5add57b46f\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1001101021](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&se"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_56f37de71276ab8dbd59ed92.md\"",
+          "body_len": 4472,
+          "body_head": "# 사실혼 배우자의 사망에 따른 보험금 지급 요구\n\n- 사례 ID: casebook_case:kca_odr:56f37de71276ab8dbd59ed92\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1001872448](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_f74e7714c4d8f6bf7ba04c23.md\"",
+          "body_len": 3372,
+          "body_head": "# 특약보험료를 포함한 만기급여금 지급 요구\n\n- 사례 ID: casebook_case:kca_odr:f74e7714c4d8f6bf7ba04c23\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1001873424](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** - 보험 계약 내용 변경 및 사망보험금 감액 분쟁 **핵심 쟁점** - 1996년 체결한 개인연금저축 보험의 재발행 증권에서 배우자 사망보험금이 기존 대비 감액됨 - 피신청인은 종전 증권을 착오로 과다 기재된 것으로 주장하며 감액된 보험금 지급을 통보함 - 신청인은 기존 증권에 기재된 사망보험금(주계약보험가입금액의 25% × 15회)대로 지급을 요구함 - 피신청인은 보험약관상 배우자특약 보험금 지급기준에 따라 실제 가입금액의 10%에 해당하는 금액(360만 원)을 지급하는 것이 정당하다고 주장함 **문의할 기관** - 금융감독원 분쟁조정센터(1332): 보험 계약 내용 변경 및 보험금 감00만 원 × 15회)대로 지급해 줄 것을 요구하고, 불가능할 경우 기존 증권 기재 내용을 믿고 보험료를 납부한 데 따른 정신적 손해배상을 요구함 - 피신청인은 신청인이 주장하는 보험증권은 가입당시인 1996년도에 발행된 증권이 아니라 1998년도에 재발행된 것으로서 이 사건 보험약관의 배우자특약 보험금지급기준상 보험가입금액(3,000만원)의 10%(300만원)를 15년간 지급하는 것으로 명시되어 있고, 새로 발행된 증권에도 주계약가입금액을 예시로 해서 실제 배우자특약보험 가입금액(3,600만원)의 10%(360만원)에 상당하는 주계약가입금액(2,400만원)의 15%(360만원)로 명시되어 있으며, 보험증권은 증거증권에 불과하여 보험계약의 내용을 증거증권의 형식에만 의존하여 해석하는 것은 온당하지 않고 계약당사자들의 의사와 계약체결에 이르게 된 사정 및 보험계약 청약서 및 보험약관 등 보험관련 문서들의 기재 등을 함께 고려하여야 하므로 신청인의 요구를 받아들일 수 없다고 주장함. **지금 할 일** 1. 서면 이의제기 및 자료 요청: 피신청인(보험사)에게 보험증권 재발행 사유, 기존 증권의...",
+      "errors": []
+    },
+    {
+      "id": "D03",
+      "source": "db_sample",
+      "db_id": "casebook_case:kca_odr:200ed9238533ce9285b5670a",
+      "title": "발관리 계약 해지에 따른 대금 환급 요구",
+      "message": "발관리 계약 해지에 따른 대금 환급 요구 문제로 도움 받고 싶어요. 제 사건으로 봐 주세요.\n\n[제가 겪은 일]\n신청인은 피신청인 매장에서 발 관리를 받아왔으며, 2010. 8. 27. 5회 이용권을 추가로 구입하고 대금 150,000원을 지급하였으나, 그 동안 지속적으로 관리해 주던 직원이 그만두게 되어 2011. 3. 5. 계약해지 및 대금 환급을 요구하자 피신청인은 과다한 위약금을 요구함.\n\n[서로의 주장과 쟁점]\n가. 신청인(소비자) 신청인은 피신청인이 요구하는 위약금 80,000원은 부당하며, 피신청인이 주장하는바 무료 서비스를 받은 사실이 없다고 주장하며 대금 환급을 요구함. 나. 피신청인(사업자) 피신청인은 추가 이용권 구입 조건으로 신청인에게 여러 차례 발 관리 무료서비스를 제공하였으므로, 무료서비스에 해당하는 대금과 위약금 10%, 신용카드 수수료 4% 등 금 80,000원의 위약금을 받아야 한다고 주장함.\n\n[비슷한 조정 결과]\n가. 사실 관계 (1) 계약 내용 o 결제일 : 2010. 8. 27. o 결제대금 : 150,000원(1회 30,000원, 신용카드 결제) ※ 1회 이용권이 남아있는 상태에서 쿠폰을 추가로 구입하였으며, 추가로 구입한 쿠폰은 한번도 사용하지 않음. o 계약 해지일 : 2011. 3. 5.(구두) 나. 관련 법규 및 고시 o 「방문판매 등에 관한 법률」 - 제29조(계약의해지) 계속거래업자 등과 계속거래 등의 계약을 체결한 소비자는 언제든지 계약 기간 중 계약을 해지할 수 있다. 다만, 다른 법률에 별도의 규정이 있거나 거래의 안전 등을 위하여 대통령령이 정하는 경우에는 그러하지 아니한다. - 제30조(계약 해지 또는 해제의 효과와 위약금등) ①계속거래업자등은 자신의 귀책사유 없이 계속거래등의 계약이 해지 또는 해제된 경우(제8조 및 제17조의 규정에 의하여 청약이 철회된 경우를 제외한다) 소비자에게 해지 또는 해제로 인해 발생하는 손실을 현저하게 초과하는 위약금을 청구하거나 가입비 그 밖의 명칭여하를 불문하고 실제 공급된 재화등의 대가를 초과하여 수령한 대금의 반환을 부당하게 거부하여서는 아니된다. ③계속거래업자등은 자신의 귀책사유 없이 계약이 해지 또는 해제된 때에 소비자로부터 받은 재화등의 대금(재화 등이 반환된 경우 환급하여야 할 금액을...\n\n지금 문의할 기관, 해야 할 일, 준비할 증거, 유사 사례 소개와 다운로드 파일을 알려주세요.",
+      "case_id": "dc990903fef7",
+      "stage": "out_of_scope",
+      "elapsed_sec": 39.02,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3A200ed9238533ce9285b5670a/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A43b53964269632faea99d002/download.md",
+        "/api/casebook-files/casebook_case%3Aecmc_casebooks%3A6590212aecbd6a40048efe81/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_200ed9238533ce9285b5670a.md\"",
+          "body_len": 2783,
+          "body_head": "# 발관리 계약 해지에 따른 대금 환급 요구\n\n- 사례 ID: casebook_case:kca_odr:200ed9238533ce9285b5670a\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1001171336](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_43b53964269632faea99d002.md\"",
+          "body_len": 2218,
+          "body_head": "# 피부관리서비스 이용계약 해지에 따른 환급 요구\n\n- 사례 ID: casebook_case:kca_odr:43b53964269632faea99d002\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1000904947](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_ecmc_casebooks_6590212aecbd6a40048efe81.md\"",
+          "body_len": 1445,
+          "body_head": "# 과도한 위약금 청구에 따른 계약 해지\n\n- 사례 ID: casebook_case:ecmc_casebooks:6590212aecbd6a40048efe81\n- 출처: [사례집] 2024년 온라인광고 분쟁조정 사례집\n- 원문 링크: [https://onlinead.ecmc.or.kr/community/bbsView.do?board_type=ADJUSTMENT&board_seq=81](https://onlinead.ecmc.or."
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** 소비자 분쟁 / 계약 해지 및 환급 분쟁 **핵심 쟁점** - 계약 해지 후 사업자가 부과한 위약금(80,000원)의 적정성 여부 - 사업자가 주장하는 ‘무료 서비스 제공’에 대한 구체적 증거 부족 시 상계 주장의 타당성 문제 - 「방문판매 등에 관한 법률」제30조 제1항에 따라, 위약금이 실제 손실을 초과할 경우 법적으로 무효일 수 있음 - 구두 계약 해지도 유효하나, 해지 의사 표시 및 시점에 대한 증거 확보 필요 - 사업자가 주장하는 무료 서비스는 명확한 제공 내역(날짜, 내용, 동의 여부)이 있어야 인정 가능 **문의할 기관** - 한국소비자원 (국번 없이 1372) - 관할 소비자분쟁조정위원회 (한국소비자원 운영) **지금 할 일** 1. 계약 관련 모든 증거 자료를 정리하세요. - 2010년 8월 27일 결제 영수증 또는 카드 승인 내역 (150,000원) - 2011년 3월 5일 계약 해지 요청 기록 (문자, 통화 녹음 등) 2. 사업자에게 위약금 부과 근거를 서면으로 요청하고, 회신 내용을 저장하세요. 3. 한국소비자원에 분쟁조정 신청을 준비하세요. 4. 공식 홈페이지에서 최신 절차와 서식을 다시 확인하세요. **증거·문서** 1. 결제 영수증 또는 카드 승인 내역 (2010. 8. 27., 150,000원) 2. 계약 해지 요청 기록 (2011. 3. 5., 구두 또는 문자 등) 3. 사업자 측의 위약금 고지 내용 (문자, 공지, 이메일 등) 4. 무료 서비스 제공 주장에 대한 반박 자료 (이용 내역, 쿠폰 미사용 증명 등) 5. 통화 또는 대면 시 녹음 파일 (법적 허용 범위 내) **유의사항** - 위약금이 실제 손실을 초과할 경우 법적으로 무효일 수 있으므로, 사업자의 손실 산정 근거를 요구하세요. - 구두 계약 해지도 유효하나, 해지 의사 표시와 시...",
+      "errors": []
+    },
+    {
+      "id": "D04",
+      "source": "db_sample",
+      "db_id": "casebook_case:kca_odr:ec789f6d9895cbc77218247d",
+      "title": "사은품으로 받은 상품권은 유효기간이 지나면 환급이 어려운가요?",
+      "message": "사은품으로 받은 상품권은 유효기간이 지나면 환급이 어려운가요? 문제로 도움 받고 싶어요. 제 사건으로 봐 주세요.\n\n[제가 겪은 일]\n2021.10.01. 정수기 렌탈 계약을 체결하고, 사은품으로 백화점 모바일 교환권(50,000원)을 문자로 받았습니다. 유효기간 내 교환을 하지 못했는데 상품권 발행업체는 소비자에게 무상으로 제공된 상품권이라는 이유로 유효기간 연장 또는 환급이 불가하다고 합니다. 유효기간 연장 또는 환급이 불가능한 것이 맞나요?\n\n[서로의 주장과 쟁점]\n2021.10.01. 정수기 렌탈 계약을 체결하고, 사은품으로 백화점 모바일 교환권(50,000원)을 문자로 받았습니다. 유효기간 내 교환을 하지 못했는데 상품권 발행업체는 소비자에게 무상으로 제공된 상품권이라는 이유로 유효기간 연장 또는 환급이 불가하다고 합니다. 유효기간 연장 또는 환급이 불가능한 것이 맞나요?\n\n[비슷한 조정 결과]\n해당 상품권은 사업자(구매자 : 렌탈업체, 판매자 : 상품권 발행업체) 간의 구매 계약을 통해 제공된 B2B 상품권으로 신유형상품권 표준약관이 적용되지 않기 때문에 유효기간 연장, 환급 등이 어렵습니다. * (참고) 공정거래위원회는 B2B 상품권 약관 조항 중 '유효기간 경과 시 연장 또는 환급 불가하다.'는 내용이 불공정 약관이 아니라고 심사한 바 있음.\n\n지금 문의할 기관, 해야 할 일, 준비할 증거, 유사 사례 소개와 다운로드 파일을 알려주세요.",
+      "case_id": "21419b1a3b33",
+      "stage": "out_of_scope",
+      "elapsed_sec": 21.08,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3Aec789f6d9895cbc77218247d/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3Af7c67379ea679e502a2fa500/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3Adc30cb6b9d38ed5c7975b073/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_ec789f6d9895cbc77218247d.md\"",
+          "body_len": 870,
+          "body_head": "# 사은품으로 받은 상품권은 유효기간이 지나면 환급이 어려운가요?\n\n- 사례 ID: casebook_case:kca_odr:ec789f6d9895cbc77218247d\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1003479653](https://www.kca.go.kr/odr/cm/cm/boardsDtl.d"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_f7c67379ea679e502a2fa500.md\"",
+          "body_len": 1613,
+          "body_head": "# 유효기간 경과한 신유형 상품권 기간연장 또는 환급 요구\n\n- 사례 ID: casebook_case:kca_odr:f7c67379ea679e502a2fa500\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1003816517](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_dc30cb6b9d38ed5c7975b073.md\"",
+          "body_len": 2345,
+          "body_head": "# 신유형 상품권의 유효기간 연장 요구\n\n- 사례 ID: casebook_case:kca_odr:dc30cb6b9d38ed5c7975b073\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1003737718](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** - 사은품으로 제공된 상품권의 유효기간 경과 및 환급 불가 문제는 사기 신고 대상은 아니지만, 소비자-사업자 간 계약 및 약관 해석 분쟁입니다. **핵심 쟁점** - 사은품으로 제공된 상품권이 B2B 상품권으로, 소비자에게 무상 제공되었다는 이유로 유효기간 연장 또는 환급이 불가능하다는 사업자의 주장 - 상품권 발행업체가 유효기간 경과 시 연장 또는 환급 불가를 명시한 약관을 적용하고 있으나, 이 조항이 소비자에게 불리한지 여부 - 공정거래위원회가 B2B 상품권의 '유효기간 경과 시 연장 또는 환급 불가' 조항을 불공정 약관으로 보지 않은 선례 존재 - 소비자가 유효기간 내 사용하지 못한 사유가 사업자 측의 설명 부족 또는 계약 체결 과정의 정보 제공 미흡 때문인지 여부 **문의할 기관** - 한국소비자원: 소비자와 사업자 간 분쟁 조정을 전문으로 하며, 사은품 상품권의 유효기간 및 환급 문제에 대해 상담과 분쟁조정 신청이 가능합니다. - 공정거래위원회: B2B 상품권 약관 조항의 공정성 여부를 심사할 수 있으며, 불공정 약관 신고를 통해 사업자의 약관 조항에 대한 공식 판단을 요청할 수 있습니다. **지금 할 일** 1. 사업자에 서면으로 이의제기: 사은품 상품권의 유효기간 연장 또는 환급을 요청하는 내용증명을 작성하여 발송하세요. 2. 한국소비자원에 상담 및 분쟁조정 신청: 1372 소비자상담센터 또는 한국소비자원 홈페이지를 통해 분쟁조정을 신청하세요. 3. 법률상담 또는 소액소송 고려: 조정이 성립되지 않을 경우, 변호사와 상담하여 소액소송 등 법적 절차를 검토하세요. **증거·문서** - 정수기 렌탈 계약서 사본 - 사은품으로 받은 모바일 교환권 문자 메시지 캡처본 - 상품권 발행업체로부터 받은 유효기간 연장 불가 안내 문자 또는 이메일 - 사업자와의 통화 또는 상...",
+      "errors": []
+    },
+    {
+      "id": "D05",
+      "source": "db_sample",
+      "db_id": "casebook_case:kca_odr:4d527f90fa9d0b5d2faa54c2",
+      "title": "식당에서 식사 중 이물질을 씹어 치아 보철물이 파절됨에 따른 손해배상 요구",
+      "message": "식당에서 식사 중 이물질을 씹어 치아 보철물이 파절됨에 따른 손해배상 요구 문제로 도움 받고 싶어요. 제 사건으로 봐 주세요.\n\n[제가 겪은 일]\n가. 신청인은 2020. 8. 2. 피신청인 1의 매장에서 식사(순대국 정식과 막걸리)를 하던 중 이물질을 씹어 치아 보철물(임플란트)이 파손되었다고 주장하며 피신청인 1에게 보철물 조각을 보여주었다. 나. 피신청인 2는 피신청인 1과 보험계약을 체결한 보험사이며, 신청인은 2020. 8. 6. 이 사건 치아 보철물 파손과 관련한 보험처리를 위해 ‘피해자 사고 확인서’를 작성 및 제출하였다.\n\n[서로의 주장과 쟁점]\n가. 신청인 주장 ㅇ 파손된 보철물 조각과 함께 이물질도 피신청인 1에게 확인시켜 주었다고 주장하며 피신청인들에 대하여 손해배상을 요구한다. 나. 피신청인 주장 ㅇ 피신청인 1은 이물질은 확인하지 못하였고 이물질이 들어갈 가능성이 현저히 낮아 배상이 불가하다고 주장하며, 피신청인 2 또한 이물질을 입증할 수 있는 자료가 부재하므로 배상이 불가하다고 주장한다.\n\n[비슷한 조정 결과]\n가. 살피건대, 신청인은 치아 보철물 파손의 원인이 피신청인 1의 음식물 내 이물질이라고 주장하나 이를 입증할 수 있는 진단서나 이물질 사진 등의 증빙자료가 부재한 점, 신청인이 보험처리를 위해 2020. 8. 6. 작성한 ‘피해자 사고 확인서’의 사고경위에도 ‘음식물을 뱉어보니 임플란트 조각이 나왔고’, ‘깨진 조각을 보여드리고’라는 내용은 있으나 음식물에서 이물질이 나왔다거나 이를 보여주었다는 내용은 없는 점, 이물질이 있었다고 하더라도 이로 인하여 치아 보철물이 파손되었다는 증명이 부족한 점 등을 종합할 때, 피신청인 1, 2에게 이 사건 치아 보철물 파손에 대한 책임을 묻기 어려운 것으로 봄이 적절하다. 나. 이상을 종합하면, 이 사건 분쟁조정 신청에 대하여는 조정하지 아니함이 상당하다. 이 사건 분쟁조정 신청에 대하여는 조정하지 아니한다.\n\n지금 문의할 기관, 해야 할 일, 준비할 증거, 유사 사례 소개와 다운로드 파일을 알려주세요.",
+      "case_id": "7638875d02fa",
+      "stage": "out_of_scope",
+      "elapsed_sec": 37.75,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3A4d527f90fa9d0b5d2faa54c2/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A5f6708267140fba767a4b435/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3Ad95641e8113dbd084f04fd59/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_4d527f90fa9d0b5d2faa54c2.md\"",
+          "body_len": 1173,
+          "body_head": "# 식당에서 식사 중 이물질을 씹어 치아 보철물이 파절됨에 따른 손해배상 요구\n\n- 사례 ID: casebook_case:kca_odr:4d527f90fa9d0b5d2faa54c2\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1003160559](https://www.kca.go.kr/odr/cm/cm/bo"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_5f6708267140fba767a4b435.md\"",
+          "body_len": 2173,
+          "body_head": "# 음식물 이물 혼입으로 파절된 치아치료비 손해배상 요구\n\n- 사례 ID: casebook_case:kca_odr:5f6708267140fba767a4b435\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1000837660](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?b"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_d95641e8113dbd084f04fd59.md\"",
+          "body_len": 4287,
+          "body_head": "# 임플란트 지대주 파절에 따른 배상 요구\n\n- 사례 ID: casebook_case:kca_odr:d95641e8113dbd084f04fd59\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1000878063](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=000"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** 소비자 피해 (이물질 섭취 및 제품 파손) **핵심 쟁점** - 이물질 존재 여부 및 입증 책임 소재: 신청인이 이물질을 실제로 섭취했는지, 그 이물질이 보철물 파손의 원인이 되었는지 입증 필요 - 보철물 파손과 이물질 간 인과관계 입증 부족: 보철물 파손 사실 자체는 인정되나, 그 원인이 이물질 섭취인지에 대한 객관적 증거 부족 - 식당 측 과실 인정 여부: 피신청인 1이 이물질을 확인하지 못했고, 이물질 혼입 가능성이 현저히 낮다고 주장하며 과실 부인 - 유사 조정 사례에서 입증 자료 부재 시 책임 인정 어려움: 과거 유사 사례에서도 이물질 사진, 진단서 등 구체적 증빙이 없을 경우 조정 불성립 처리됨 **문의할 기관** - 한국소비자원 (1372 소비자상담센터): 소비자분쟁조정 신청 및 절차 안내 - 소비자분쟁조정위원회: 조정 신청 접수 및 조정 진행 - 지역 시·군·구청 소비자상담센터: 지역 기반 상담 및 조정 지원 **지금 할 일** 1. 한국소비자원(1372)에 전화하여 분쟁조정 절차 안내 받기 2. 분쟁조정 신청서 작성 및 제출 준비 (사실관계, 요구사항, 첨부자료 포함) 3. 치과에서 파손 사실을 확인한 진단서 또는 소견서 발급 요청 (파손 시점, 원인 추정 등 포함) 4. 사고 당일 작성한 ‘피해자 사고 확인서’ 사본 확보 및 정리 5. 식사 영수증, 매장 방문 기록, 보철물 조각 사진 등 증거 자료 수집 **증거·문서** - 보철물 파손 사진 및 조각 보관 (실물 또는 사진) - 사고 당일 작성한 ‘피해자 사고 확인서’ 사본 - 치과 진료 기록 또는 파손 사실 확인용 진단서 (가능하면 원인 추정 포함) - 식사 영수증 또는 매장 방문 기록 (날짜, 시간, 장소 확인용) - 이물질 존재 가능성을 시사하는 간접 증거 (예: 다른 손님의 유사 경험, 매장 위생...",
+      "errors": []
+    },
+    {
+      "id": "D06",
+      "source": "db_sample",
+      "db_id": "casebook_case:kca_odr:f3f95872c1f0425df13fcf07",
+      "title": "효과없는 대머리 치료제 구입가 환급 요구",
+      "message": "효과없는 대머리 치료제 구입가 환급 요구 문제로 도움 받고 싶어요. 제 사건으로 봐 주세요.\n\n[제가 겪은 일]\n효과없는 대머리 치료제 구입가 환급 요구 판단 효과 없는 대머리 치료제 구입가 환급 요구 [청구인 : 김OO (경기 가평군), 피청구인 1 : OO미용실 대표 송OO, 피청구인 2 : OO 대표 김OO] 1. 사건개요 • 청구인은 2002. 11.경 피청구인 1로부터 피청구인 2가 제조한 대머리 치료제 ‘OOO’ 4세트를 520,000원에 구입하여 2003. 4.까지 사용하였으나 아무런 효과를 보지 못하여 이 건 제품의 허위·과장 광고를 이유로 제품 구입가 전액 환급을 요구함. 2. 당사자주장 가. 청구인 • 평소 대머리 치료제란 없다고 판단하고 있었고 이 건 제품 구입 당시에도 화장품 회사가 제조한 것이고 내용물 표시사항이 거의 없어 신빙성은 없어 보였으나, 피청구인 1이 사용 후 효과가 없을 시 구입가 환급을 약속하고 피청구인 2의 제품 광고지에도 동일한 내용이 있어 믿고 구입하였다며 광고내용대로 구입가 환급을 요구함. 나. 피청구인 • 피청구인 1은 당초 청구인에게 모발이 별로 없어 효과가 크지 않을 것이므로 오래 사용해야 한다고 언급한 사실은 있으나 전액 환급을 약속한 적은 없고, 다만 판매마진(208,000원 정도) 중 160,000원을 환급할 의사가 있다고 함. • 피청구인 2는 이 건 제품이 탈모방지 및 두피보호용 제품으로서 사용자의 체질에 따라 효능에 차이가 있을 수 있고, 실제 사용해 본 소비자들이 탈모 치료에 효과를 보았다고 하는 경우는 있지만 직접적으로 대머리 치료제로서 효과를 광고한 적은 없다고 하며, 다만 분쟁의 원만한 해결을 위해 피청구인 1에게 공급한 가격 312,000원의 절반인 156,000원 정도를 환급할 의사가 있다고 함. 3. 판단 가. 제품의 표시사항(제품에 동봉된 안내 책자) • 제조원/판매원 : OO화장품/OO • 구성 및 용량 : 헤어샴푸 160ml×2, 헤어토닉 160ml×2, 브러쉬 1 • 효능·효과 : ‘1세트 정도 사용하면 탈모가 거의 중지된다’ ‘지루 및 비듬과 가려움이 없어진다’ ‘50일정도 사용하면 모공이 열리며 발모된다’ ‘발모촉진에 필수영향 성분인 비타민을 다량 함유한 콩, 호두밀, 시금치와 혈관에 쌓인 지방합성과 피로물질을 분해·억지하는 영지, 매실 등 자연추출물을 혼합하여...\n\n[서로의 주장과 쟁점]\n\n\n[비슷한 조정 결과]\n효과 없는 대머리 치료제 구입가 환급 요구 [청구인 : 김OO (경기 가평군), 피청구인 1 : OO미용실 대표 송OO, 피청구인 2 : OO 대표 김OO] 1. 사건개요 • 청구인은 2002. 11.경 피청구인 1로부터 피청구인 2가 제조한 대머리 치료제 ‘OOO’ 4세트를 520,000원에 구입하여 2003. 4.까지 사용하였으나 아무런 효과를 보지 못하여 이 건 제품의 허위·과장 광고를 이유로 제품 구입가 전액 환급을 요구함. 2. 당사자주장 가. 청구인 • 평소 대머리 치료제란 없다고 판단하고 있었고 이 건 제품 구입 당시에도 화장품 회사가 제조한 것이고 내용물 표시사항이 거의 없어 신빙성은 없어 보였으나, 피청구인 1이 사용 후 효과가 없을 시 구입가 환급을 약속하고 피청구인 2의 제품 광고지에도 동일한 내용이 있어 믿고 구입하였다며 광고내용대로 구입가 환급을 요구함. 나. 피청구인 • 피청구인 1은 당초 청구인에게 모발이 별로 없어 효과가 크지 않을 것이므로 오래 사용해야 한다고 언급한 사실은 있으나 전액 환급을 약속한 적은 없고, 다만 판매마진(208,000원 정도) 중 160,000원을 환급할 의사가 있다고 함. • 피청구인 2는 이 건 제품이 탈모방지 및 두피보호용 제품으로서 사용자의 체질에 따라 효능에 차이가 있을 수 있고, 실...\n\n지금 문의할 기관, 해야 할 일, 준비할 증거, 유사 사례 소개와 다운로드 파일을 알려주세요.",
+      "case_id": "e63f364076b6",
+      "stage": "out_of_scope",
+      "elapsed_sec": 44.49,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3Af3f95872c1f0425df13fcf07/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A8e59b2bcd87b776a9fec63f2/download.md",
+        "/api/casebook-files/casebook_case%3Aecmc_casebooks%3A3b4179d03d84482988c29c07/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_f3f95872c1f0425df13fcf07.md\"",
+          "body_len": 2208,
+          "body_head": "# 효과없는 대머리 치료제 구입가 환급 요구\n\n- 사례 ID: casebook_case:kca_odr:f3f95872c1f0425df13fcf07\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1000452568](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_8e59b2bcd87b776a9fec63f2.md\"",
+          "body_len": 5359,
+          "body_head": "# 효과 없는 불면증 치료 의료기기 환급 요구\n\n- 사례 ID: casebook_case:kca_odr:8e59b2bcd87b776a9fec63f2\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1001602378](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=0"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_ecmc_casebooks_3b4179d03d84482988c29c07.md\"",
+          "body_len": 3439,
+          "body_head": "# 계약 불이행에 따른 2차 계약 후 계약 해지 요청건\n\n- 사례 ID: casebook_case:ecmc_casebooks:3b4179d03d84482988c29c07\n- 출처: [사례집] 2017년 온라인광고 분쟁조정 사례집\n- 원문 링크: [https://onlinead.ecmc.or.kr/community/bbsView.do?board_type=ADJUSTMENT&board_seq=10](https://onlinead."
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** - 미용 서비스 품질 하자 및 시술비 환급 소비자분쟁 **핵심 쟁점** - 제품 광고에서 주장한 효과(탈모 중지, 발모 촉진 등)와 실제 사용 결과 간 차이 존재 여부 - 사업자가 ‘효과 없을 시 구입가 환급’을 구체적으로 약속했는지 여부 및 그 증거 유무 - 제품 표시사항(효능·효과, 구성 등)이 허위·과장되었는지 여부 - 광고 내용이 소비자를 기만하거나 오인하게 했는지 여부 **문의할 기관** - 1372 소비자상담센터: 미용 서비스 품질 하자, 시술비 환급, 추가 시술비 보상 가능성을 먼저 상담할 창구입니다. - 한국소비자원 피해구제/분쟁조정: 시술 하자, 설명과 다른 결과, 환급·손해배상 요구를 조정 신청할 수 있습니다. - 대한법률구조공단 132: 조정이 성립하지 않을 때 소액 손해배상 청구 가능성을 상담할 수 있습니다. **지금 할 일** 1. 시술 전후 사진, 시술일·금액 영수증, 쿠폰 또는 광고 화면, 재시술 내역, 미용실과의 대화 기록을 모으세요. 2. 미용실에 시술 하자 내용, 원상회복 가능 여부, 시술비 환급 또는 추가 시술비 보상 요구를 서면으로 보내고 답변 기한을 정하세요. 3. 해결되지 않으면 1372 상담 후 한국소비자원 피해구제/분쟁조정을 신청하고, 소비자분쟁해결기준상 미용업 보상 기준을 함께 확인하세요. **증거·문서** - 제품 구입 영수증 또는 계좌이체 내역 ্গ - 제품 광고지 또는 홍보물 사본 - 제품 사용 전·후 사진 또는 기록 - 상대방과의 환급 약속 관련 대화 내용 - 제품 포장 및 표시사항이 기재된 안내서 **유의사항** - 미용 시술 품질 불량은 의료분쟁이 아니라 소비자 서비스 분쟁으로 접근하세요. - 결과 불만만으로 전액 환급이 보장되지는 않으므로 시술 하자와 손해를 사진·영수증·대화 기록으로 입증해야 합니다. - 제출 자료...",
+      "errors": []
+    },
+    {
+      "id": "D07",
+      "source": "db_sample",
+      "db_id": "casebook_case:kca_odr:36cb551b60c0d36260e883e4",
+      "title": "카드분실을 알았으나 신고를 지연하는 사이 부정사용",
+      "message": "카드분실을 알았으나 신고를 지연하는 사이 부정사용 문제로 도움 받고 싶어요. 제 사건으로 봐 주세요.\n\n[제가 겪은 일]\n저녁에 귀가하던 중 카드가 든 지갑이 분실되었음을 알았습니다. 집에 도착하여 분실신고를 하려고 보니 자동응답 전화기에 여자 목소리로 지갑을 습득하여 돌려주기 위해 전화했는데 부재중이므로 다시 전화하겠다는 메세지가 녹음되어 있었습니다. 이를 믿고 카드 분실 신고를 하지 않고 기다렸는데 다음날 오후가 되어도 연락이 없어 13시경 카드사에 분실신고를 하였는데 12시경에 1백만원이 부정 사용되었음이 밝혀졌습니다. 카드사에서 분실 경위서를 작성하면서 이를 사실대로 진술하였는데 카드사에서는 신고지체에 해당하므로 전혀 보상해 줄 수 없다고 합니다.\n\n[서로의 주장과 쟁점]\n저녁에 귀가하던 중 카드가 든 지갑이 분실되었음을 알았습니다. 집에 도착하여 분실신고를 하려고 보니 자동응답 전화기에 여자 목소리로 지갑을 습득하여 돌려주기 위해 전화했는데 부재중이므로 다시 전화하겠다는 메세지가 녹음되어 있었습니다. 이를 믿고 카드 분실 신고를 하지 않고 기다렸는데 다음날 오후가 되어도 연락이 없어 13시경 카드사에 분실신고를 하였는데 12시경에 1백만원이 부정 사용되었음이 밝혀졌습니다. 카드사에서 분실 경위서를 작성하면서 이를 사실대로 진술하였는데 카드사에서는 신고지체에 해당하므로 전혀 보상해 줄 수 없다고 합니다.\n\n[비슷한 조정 결과]\n신고지체 기간에 발생한 부정사용은 신고지체가 없었다면 방지가 가능한 사용이므로 가맹점의 본인확인상의 과실이 없다면 카드회사의 보상거절이 부당하다고 할 수 없습니다. 신용카드 개인회원 표준약관에 의하면 회원이 카드의 분실, 도난 사실을 인지하고도 정당한 사유 없이 신고를 지연한 경우에는 회원이 부정사용(분실,도난 신고시점 이후 발생분은 제외)에 따른 모든 책임을 진다고 하고 있습니다. 이는 카드사가 카드회원으로 하여금 분실을 발견한 경우 지체 없이 신고하도록 요구하고 그럼에도 불구하고 불가피하게 방지하지 못한 부정사용금액에 대해서는 일정한 기간(60일)을 정하여 보상을 하겠다는 취지입니다. 소비자의 경우에는 전날 저녁 분실 사실을 인지하고서도 다음날 오후 1시에 신고하여 신고지체와 부정사용간에 인과관계가 명백히 존재하므로 회원의 약관 미준수를 이유로 한 카드사의 보상 거절은 하자가 없다고 판단됩니다. 그러나 가맹점도 신용카드 결제 시 카드사용자가 카드회원과 일치하는지 확인할 책임이 있으므로 이 확인책임을 다하지 않은 부분이 있다면 카드회사도 일부의 책임을 분담하여야 할 것입니다.\n\n지금 문의할 기관, 해야 할 일, 준비할 증거, 유사 사례 소개와 다운로드 파일을 알려주세요.",
+      "case_id": "150c04ffc781",
+      "stage": "out_of_scope",
+      "elapsed_sec": 38.66,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3A36cb551b60c0d36260e883e4/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A8ec61242271f2525de540a8b/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A0bc959b88ade83a1087bdff8/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_36cb551b60c0d36260e883e4.md\"",
+          "body_len": 1471,
+          "body_head": "# 카드분실을 알았으나 신고를 지연하는 사이 부정사용\n\n- 사례 ID: casebook_case:kca_odr:36cb551b60c0d36260e883e4\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1000514149](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_8ec61242271f2525de540a8b.md\"",
+          "body_len": 1007,
+          "body_head": "# 남편 신용카드를 부인이 소지하던 중 분실되어 부정사용\n\n- 사례 ID: casebook_case:kca_odr:8ec61242271f2525de540a8b\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1000514783](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brd"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_0bc959b88ade83a1087bdff8.md\"",
+          "body_len": 1001,
+          "body_head": "# 대금청구서를 받고 분실신고를 한 경우\n\n- 사례 ID: casebook_case:kca_odr:0bc959b88ade83a1087bdff8\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1000513121](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=000000"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** - 금융소비자 분쟁 - 신용카드 부정사용 및 보상 거절 **핵심 쟁점** - 카드 분실 후 신고 지연 중 발생한 부정사용 - 카드사의 보상 거절 사유(신고 지체) - 신고 지연과 부정사용 사이의 인과관계 및 책임 분담 가능성 - 가맹점의 본인확인 소홀 여부와 카드사의 책임 범위 **문의할 기관** - 카드사 고객센터/보상심사 부서: 분실신고 시점, 부정사용 내역, 보상 거절 사유를 서면으로 요구할 우선 창구입니다. - 금융감독원 분쟁조정센터 또는 1332: 카드사의 보상 거절과 약관 적용이 부당한지 분쟁조정을 신청할 수 있습니다. - 1372 소비자상담센터/한국소비자원: 가맹점 본인확인 소홀 등 소비자분쟁 관점의 상담을 받을 수 있습니다. **지금 할 일** 1. 카드사에 부정사용 승인전표, 가맹점명, 승인시각, 보상 거절 사유, 분실신고 접수시각을 서면으로 요청하세요. 2. 자동응답 녹음과 분실 인지 시점, 신고 지연 사유를 정리하되, 신고 지연과 부정사용 사이 인과관계가 인정되면 전액 보상은 어려울 수 있음을 전제로 하세요. 3. 가맹점의 본인확인 소홀이나 카드사의 심사 누락이 있으면 금융감독원 분쟁조정센터에 카드사 일부 책임 분담을 주장해 보세요. **증거·문서** 1. 카드 부정사용 내역서(카드사 발급) 2. 분실신고 접수 확인서 또는 접수 시각 기록 3. 자동응답 전화 녹음 파일 또는 메시지 기록 4. 분실 당시 상황 기록(시간, 장소, 지갑 분실 인지 경위) 5. 카드사와의 통화 기록 또는 채팅 내역 6. 분실 후 신고 지연 사유 설명서(본인 작성) **유의사항** - 이 사안은 일반 사기 신고보다 카드사 보상심사와 금융감독원 분쟁조정이 우선입니다. 부정사용자를 특정할 단서가 있으면 경찰 상담은 보조적으로만 검토하세요. - 분실을 알고도 신고를 지연한 사실이 명...",
+      "errors": []
+    },
+    {
+      "id": "D08",
+      "source": "db_sample",
+      "db_id": "casebook_case:kca_odr:9f566cd334c96fe17fc89b2a",
+      "title": "미성년자가 구입한 다이어트 식품 반품 및 계약해지 문의",
+      "message": "미성년자가 구입한 다이어트 식품 반품 및 계약해지 문의 문제로 도움 받고 싶어요. 제 사건으로 봐 주세요.\n\n[제가 겪은 일]\n고등학교 1학년인 딸이 수업을 마치고 집에 오던 중 학교 근처 봉고차에서 판매하는 다이어트 식품을 47만원에 구입했다면서 집으로 가지고 왔습니다. 구입대금은 우선 계약금으로 5만원을 지급하고 잔금 42만원은 6개월 할부로 지불하기로 했다고 합니다. 제품은 이미 개봉되어 확인해 보니 가격이 너무 비싼 것 같고 효능도 의심스러워 반품하려고 합니다. 이런 경우 반품 및 계약해지가 가능한지 궁금합니다.\n\n[서로의 주장과 쟁점]\n고등학교 1학년인 딸이 수업을 마치고 집에 오던 중 학교 근처 봉고차에서 판매하는 다이어트 식품을 47만원에 구입했다면서 집으로 가지고 왔습니다. 구입대금은 우선 계약금으로 5만원을 지급하고 잔금 42만원은 6개월 할부로 지불하기로 했다고 합니다. 제품은 이미 개봉되어 확인해 보니 가격이 너무 비싼 것 같고 효능도 의심스러워 반품하려고 합니다. 이런 경우 반품 및 계약해지가 가능한지 궁금합니다.\n\n[비슷한 조정 결과]\n계약 해제가 가능합니다. 민법에서는 만 19세가 되지 않은 자를 미성년자라고 하는데, 미성년자가 계약을 하기 위해서는 부모 등 법정대리인의 동의를 얻어야 합니다. 만약 미성년자가 부모 등 법정대리인의 동의를 얻지 않은 상태에서 계약을 하였다면 그 계약을 취소할 수 있으며, 취소한 계약은 처음부터 무효로 됩니다. 따라서 미성년자인 딸이 부모의 동의를 얻지 않고 체결한 다이어트식품 구입계약을 취소할 수 있으며, 계약금 5만원도 돌려받을 수 있습니다. 다만, 주의할 점은 미성년자가 체결하였다고 하여 모든 계약을 취소할 수 있는 것은 아니며, 만약 자신의 용돈 등 미성년자가 임의로 처분할 수 있도록 허락된 금액 범위 내에서 구입한 계약은 취소할 수 없습니다. 그러나 물품구입자가 아직 미성년자이고 학생이라는 점을 고려할 때 가격이 47만원에 달하는 물품의 구입계약은 미성년자 자신에게 처분이 허락된 재산으로 보기는 어렵다고 판단되기 때문에 인도받은 다이어트 식품을 반환하고 이미 지불한 계약금 5만원을 환불받을 수 있습니다.\n\n지금 문의할 기관, 해야 할 일, 준비할 증거, 유사 사례 소개와 다운로드 파일을 알려주세요.",
+      "case_id": "8a6ae5cf1488",
+      "stage": "out_of_scope",
+      "elapsed_sec": 31.19,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3A52f052d05cf6f87e25978c0a/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A9f566cd334c96fe17fc89b2a/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A92f98d872356cafb0156ae5c/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_52f052d05cf6f87e25978c0a.md\"",
+          "body_len": 1159,
+          "body_head": "# 미성년자가 구입한 다이어트 식품 반품 요구\n\n- 사례 ID: casebook_case:kca_odr:52f052d05cf6f87e25978c0a\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1001355453](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=000"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_9f566cd334c96fe17fc89b2a.md\"",
+          "body_len": 1277,
+          "body_head": "# 미성년자가 구입한 다이어트 식품 반품 및 계약해지 문의\n\n- 사례 ID: casebook_case:kca_odr:9f566cd334c96fe17fc89b2a\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1001899140](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?br"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_92f98d872356cafb0156ae5c.md\"",
+          "body_len": 912,
+          "body_head": "# 미성년자가 노상에서 유인되어 체결한 다이어트 식품 구입계약 취소 요구\n\n- 사례 ID: casebook_case:kca_odr:92f98d872356cafb0156ae5c\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1001355691](https://www.kca.go.kr/odr/cm/cm/boardsD"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** - 건강식품 허위·과장 광고 및 부작용 소비자분쟁 **핵심 쟁점** - 미성년자가 법정대리인 동의 없이 체결한 계약의 유효성 - 고가 다이어트 식품 구매 후 반품 및 계약금 환불 가능성 - 할부 계약의 취소 가능성 및 소비자분쟁 해결 절차 - 광고 내용과 실제 제품 간 차이 및 허위·과장 광고 여부 **문의할 기관** - 1372 소비자상담센터: 건강식품 허위·과장 광고, 구입가 환급, 부작용 보상 가능성을 먼저 상담할 창구입니다. - 한국소비자원 피해구제/분쟁조정: 광고 내용과 실제 효과 차이, 부작용, 치료비·구입가 환급을 조정 신청할 수 있습니다. - 식품의약품안전처 또는 관할 지자체: 식품 표시·광고 위반이나 부작용 신고가 필요한 경우 보조적으로 문의할 수 있습니다. **지금 할 일** 1. 광고 문구, 주문·결제 내역, 제품 사진·성분표, 복용 기간, 증상 발생 일지, 병원 진단서·치료비 영수증을 모으세요. 2. 판매자에게 허위·과장 광고 여부와 부작용 발생 사실을 근거로 구입가 환급 및 치료비 보상 요구를 서면으로 보내세요. 3. 답변이 없거나 거절되면 1372 상담 후 한국소비자원 피해구제/분쟁조정을 신청하고, 표시·광고 위반은 식약처나 지자체 신고를 병행하세요. **증거·문서** 1. 제품 포장 및 성분표 사본 2- 할부 계약서 또는 결제 내역서 3. 계약금 영수증 또는 입금 내역 4. 판매 당시 광고 문구, 녹음 파일 또는 사진 5. 제품 섭취 기록 및 부작용 증상 일지 6. 병원 진단서 또는 치료비 영수증 (부작용 발생 시) 7. 판매자와의 서면 또는 메신저 대화 기록 8. 미성년자임을 증명할 수 있는 가족관계증명서 또는 주민등록등본 (필요 시) **유의사항** - 체중감량 실패만으로 보상이 보장되지는 않으며, 광고 문구와 실제 피해 사이의 관련성을 자료...",
+      "errors": []
+    },
+    {
+      "id": "D09",
+      "source": "db_sample",
+      "db_id": "casebook_case:kca_odr:ca46164acce7e951d166cdfc",
+      "title": "(정보)세탁 후 이염된 바지 배상 요구",
+      "message": "(정보)세탁 후 이염된 바지 배상 요구 문제로 도움 받고 싶어요. 제 사건으로 봐 주세요.\n\n[제가 겪은 일]\n바지를 구입하여 세탁소에 드라이 의뢰한 후 수령해보니 이염 현상이 발견되었습니다. 세탁소에 배상을 요구하였으나 인수 시 이미 이염된 상태이었다고 주장하며 배상을 거부하고 있습니다. 망가진 옷에 대해 배상받을 수 있을지 궁금합니다.\n\n[서로의 주장과 쟁점]\n바지를 구입하여 세탁소에 드라이 의뢰한 후 수령해보니 이염 현상이 발견되었습니다. 세탁소에 배상을 요구하였으나 인수 시 이미 이염된 상태이었다고 주장하며 배상을 거부하고 있습니다. 망가진 옷에 대해 배상받을 수 있을지 궁금합니다.\n\n[비슷한 조정 결과]\n세탁업표준약관에 따르면, 세탁업자는 고객으로부터 세탁물을 인수할 때 세탁물의 탈색.손상.변형.수축.오점 등의 하자여부를 확인하여야 하며 이를 해태하여 발생한 피해는 세탁업자가 책임을 집니다. 즉, 세탁업자가 인수 당시, 이염 여부에 대한 확인 의무를 다하지 않았으므로 바지의 손상에 대한 배상책임은 세탁업자가 져야 합니다.\n\n지금 문의할 기관, 해야 할 일, 준비할 증거, 유사 사례 소개와 다운로드 파일을 알려주세요.",
+      "case_id": "4b9ed819fd7d",
+      "stage": "out_of_scope",
+      "elapsed_sec": 29.96,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3Aca46164acce7e951d166cdfc/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A03cc5d29feb15c1809a2a223/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A4c703baadb38c101e3ffa450/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_ca46164acce7e951d166cdfc.md\"",
+          "body_len": 743,
+          "body_head": "# (정보)세탁 후 이염된 바지 배상 요구\n\n- 사례 ID: casebook_case:kca_odr:ca46164acce7e951d166cdfc\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1001525186](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_03cc5d29feb15c1809a2a223.md\"",
+          "body_len": 814,
+          "body_head": "# 세탁 후 이염된 바지에 대한 손해배상 요구\n\n- 사례 ID: casebook_case:kca_odr:03cc5d29feb15c1809a2a223\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1001901056](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=000"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_4c703baadb38c101e3ffa450.md\"",
+          "body_len": 756,
+          "body_head": "# 스커트 세탁 후 이염 발생 배상 요구\n\n- 사례 ID: casebook_case:kca_odr:4c703baadb38c101e3ffa450\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1001488813](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=000000"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** 소비자분쟁 – 의류 세탁 서비스 관련 피해 **핵심 쟁점** 세탁업자가 고객으로부터 세탁물을 인수할 당시 이염 여부를 확인하지 않아 발생한 책임 소재 문제. 세탁업자는 인수 시 의류의 탈색, 손상, 변형, 수축, 오점 등의 하자를 점검할 의무가 있으며, 이를 소홀히 한 경우 그로 인한 피해에 대해 배상 책임이 발생합니다. 본 사례에서는 세탁소가 인수 시 이미 이염된 상태였는지 확인하지 않았으므로, 배상 책임이 인정될 가능성이 높습니다. **문의할 기관** - 한국소비자원 1372 소비자상담센터 공식 홈페이지 - 소비자분쟁조정위원회 (공식 홈페이지에서 확인) **지금 할 일** 1. 세탁소와의 통화 내용(문자, 통화 녹음 등)을 시간 순서대로 정리하세요. 2. 바지 구입 영수증 또는 구매 내역을 확보하세요. 3. 이염된 상태를 촬영한 사진 또는 영상을 촬영하세요. 4. 세탁소에 배상 요청 및 거부 사유를 문자로 요청하세요. 5. 한국소비자원에 상담 신청을 하세요. **증거·문서** 1. 바지 구입 영수증 또는 구매 내역 2. 세탁소 인수 시 상태 확인 기록 (없을 경우 “확인 기록 없음”으로 기재) 3. 이염된 상태를 촬영한 사진 또는 영상 (날짜 포함) 4. 세탁소와의 배상 요청 및 거부 관련 대화 기록 (문자, 카카오톡 등) 5. 세탁 의뢰서 또는 접수 내역 **유의사항** - 사기 범죄가 아닌 소비자분쟁으로, 한국소비자원(1372)을 통해 분쟁조정을 신청할 수 있습니다. - 배상 청구 시 구체적인 손해액(예: 바지 구입가, 세탁비 등)을 산정하여 제시하세요. - 개인정보(계좌번호, 주민등록번호 등)는 절대 공유하지 마세요. - 조정 신청은 공식 홈페이지에서 양식을 다운로드하여 작성하고, 제출 전 최신 양식인지 확인하세요. - 유사 사례로는 “세탁 후 이염 발생 시 세탁...",
+      "errors": []
+    },
+    {
+      "id": "D10",
+      "source": "db_sample",
+      "db_id": "casebook_case:kca_odr:9bea561390aa3c7f9b123e58",
+      "title": "[내과] 간암 진단 지연에 대한 피해보상 가능 여부",
+      "message": "[내과] 간암 진단 지연에 대한 피해보상 가능 여부 문제로 도움 받고 싶어요. 제 사건으로 봐 주세요.\n\n[제가 겪은 일]\n만성 B형 간염 보균자(54세)로 건강검진상 간에 이상이 있다는 소견을 듣고 병원에서 검사를 받아왔으며 만성 활동성 B형 간염이라는 얘기를 듣고 꾸준히 약물치료를 받아왔습니다. 9개월 경과할 때까지 특이소견이 없다고 하였으나 복부통증 및 흉벽통증으로 다른 병원에서 검진 받은 결과, 폐 전이를 동반한 간암 말기로 진단받았습니다. 이런 경우에 보상을 받을 수 있나요?\n\n[서로의 주장과 쟁점]\n만성 B형 간염 보균자(54세)로 건강검진상 간에 이상이 있다는 소견을 듣고 병원에서 검사를 받아왔으며 만성 활동성 B형 간염이라는 얘기를 듣고 꾸준히 약물치료를 받아왔습니다. 9개월 경과할 때까지 특이소견이 없다고 하였으나 복부통증 및 흉벽통증으로 다른 병원에서 검진 받은 결과, 폐 전이를 동반한 간암 말기로 진단받았습니다. 이런 경우에 보상을 받을 수 있나요?\n\n[비슷한 조정 결과]\n암 오진의 경우 의사의 객관적인 과실이 입증되어야 보상을 받을 수 있습니다. 해당 병원에서 꾸준히 검사를 받아왔으며 상기검사상 간암의 의심소견이 있는지 만약 간암이 의심되는 소견이 있음에도 불구하고 그에 대한 추적검사나 치료가 이루어지지 않은 경우가 객관적으로 확인된다면 의사의 과실을 인정할 수 있을 것으로 생각됩니다. 그러나 암 진단지연은 대부분 조기치료 기회의 상실에 대한 위자료만 인정하고 있는 경우가 대부분이므로 본 건의 경우 지연진단에 대한 위자료 청구가 가능할 것으로 생각됩니다.\n\n지금 문의할 기관, 해야 할 일, 준비할 증거, 유사 사례 소개와 다운로드 파일을 알려주세요.",
+      "case_id": "e0ce92b3d332",
+      "stage": "out_of_scope",
+      "elapsed_sec": 29.39,
+      "checks": {
+        "no_sse_error": true,
+        "final_stage": true,
+        "has_similar_presentation": true,
+        "has_similar_artifact": true,
+        "has_download_links": true,
+        "downloads_ok": true
+      },
+      "ok": true,
+      "download_links": [
+        "/api/casebook-files/casebook_case%3Akca_odr%3Afb132dddaf72d21b4c9c5c7e/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A9bea561390aa3c7f9b123e58/download.md",
+        "/api/casebook-files/casebook_case%3Akca_odr%3A96a64deed335220583f93651/download.md"
+      ],
+      "downloads": [
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_fb132dddaf72d21b4c9c5c7e.md\"",
+          "body_len": 982,
+          "body_head": "# [외과] 간암 진단 지연\n\n- 사례 ID: casebook_case:kca_odr:fb132dddaf72d21b4c9c5c7e\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1001787789](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq="
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_9bea561390aa3c7f9b123e58.md\"",
+          "body_len": 997,
+          "body_head": "# [내과] 간암 진단 지연에 대한 피해보상 가능 여부\n\n- 사례 ID: casebook_case:kca_odr:9bea561390aa3c7f9b123e58\n- 출처: 품목별 피해구제사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000006&seq=1000829587](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdI"
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "content_disposition": "attachment; filename=\"casebook_casebook_case_kca_odr_96a64deed335220583f93651.md\"",
+          "body_len": 5278,
+          "body_head": "# 간암 진단지연에 따른 손해배상 요구\n\n- 사례 ID: casebook_case:kca_odr:96a64deed335220583f93651\n- 출처: 품목별 분쟁조정결정사례\n- 원문 링크: [https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000007&seq=1000797330](https://www.kca.go.kr/odr/cm/cm/boardsDtl.do?brdId=00000"
+        }
+      ],
+      "artifact_count": 1,
+      "similar_artifact_count": 1,
+      "text_excerpt": "**분류** 의료분쟁 / 진단 지연 관련 상담 **핵심 쟁점** - 만성 B형 간염 보균자로서 정기 검사에서 간암 의심 소견이 있었는지 여부 - 간암 진단이 지연된 것이 의료 과실에 해당하는지 여부 - 조기 진단 기회 상실로 인한 위자료 청구 가능성 - 유사 조정 사례에서 진단 지연에 대한 위자료 인정 여부 **문의할 기관** - 한국의료분쟁조정중재원 (공식 홈페이지: 공식 사이트) - 한국소비자원 (1372 소비자상담센터) **지금 할 일** 1. 이전 병원의 검사 결과 및 진료 기록을 모두 요청하여 확보하세요. 2. 현재 진단받은 병원의 진단서, 영상 촬영 결과(CT, MRI 등)를 확보하세요. 3. 증상 발생 시기와 병원 방문 기록을 시간 순으로 정리한 일지를 작성하세요. 4. 한국의료분쟁조정중재원 또는 한국소비자원에 상담 신청을 준비하세요. 5. 의료분쟁조정 신청서 초안을 작성하여 제출 준비를 마치세요. **증거·문서** - 건강검진 결과지 및 소견서 - 만성 B형 간염 진단 및 치료 기록 - 복부통증 및 흉벽통증 발생 시점의 진료 기록 - 간암 진단 당시의 영상 촬영 결과(CT, MRI 등) - 타 병원에서의 진단서 및 검사 결과 - 진료 경과를 정리한 일지 또는 메모 **유의사항** - 의료 과실은 ‘객관적 과실’이 입증되어야 하며, 단순한 진단 지연만으로는 보상이 어려울 수 있습니다. - 유사 조정 사례에서는 간암 진단 지연에 대해 조기 치료 기회 상실에 대한 위자료를 인정한 경우가 있으나, 구체적인 과실 입증이 필요합니다. - 모든 서류는 원본 또는 공증된 사본으로 준비하세요. - 개인정보가 포함된 문서는 마스킹하여 제출하세요. - 사기 신고 대상이 아닌 의료분쟁임을 명확히 인지하고, 적절한 분쟁 해결 절차를 진행하세요. > ※ 본 안내는 법률 자문이 아닌 절차 안내입니...",
+      "errors": []
+    }
+  ]
+}

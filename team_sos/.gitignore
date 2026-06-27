@@ -1,0 +1,29 @@
+# Secrets — never commit API keys
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local data / built artifacts
+data/*.db
+data/*.db-journal
+data/index/
+data/chat_logs/
+data/*.log
+*.pkl
+
+# Eval intermediate artifacts (canonical: *.md + cases.py/harness.py/judge.py/report.py
+# + scores_v0.json(baseline) + scores_v5.json(final) + run_results.json(final))
+eval/*.log
+eval/run_results_v[0-4].json
+eval/scores_v1.json
+eval/scores_v2*.json
+eval/scores_v3*.json
+eval/scores_v4.json
+
+# OS / editor
+.DS_Store
+*.swp

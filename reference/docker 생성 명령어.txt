@@ -1,0 +1,14 @@
+mkdir -p /data/workspace/team_sos/sos-demo1
+
+sudo docker run -it \
+  --name sos-demo1 \
+  --gpus all \
+  --network host \
+  --ipc=host \
+  --ulimit memlock=-1 \
+  --ulimit stack=67108864 \
+  --shm-size=64g \
+  -v /data:/data \
+  -w /data/workspace/team_sos/sos-demo1 \
+  nvidia/cuda:12.4.1-cudnn-devel-ubuntu22.04 \
+  bash

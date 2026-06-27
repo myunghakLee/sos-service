@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOS · 사기 피해 구제 도우미</title>
+<link rel="stylesheet" href="/static/agent_debugger.css" />
+<style>
+  :root { --bg:#0f1226; --panel:#1a1f3a; --me:#2f6df6; --bot:#252b4d; --txt:#e8ebf5; --muted:#9aa3c7; --ok:#34d399; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+         background:var(--bg); color:var(--txt); height:100vh; display:flex; flex-direction:column; }
+  header { padding:14px 20px; background:var(--panel); display:flex; align-items:center; gap:12px;
+           border-bottom:1px solid #2a3060; }
+  header h1 { font-size:18px; margin:0; }
+  header .tag { font-size:12px; color:var(--muted); }
+  #progress { margin-left:auto; font-size:13px; color:var(--muted); display:flex; align-items:center; gap:8px; }
+  #bar { width:140px; height:6px; background:#2a3060; border-radius:4px; overflow:hidden; }
+  #bar > i { display:block; height:100%; width:0%; background:var(--ok); transition:width .4s; }
+  main { flex:1; overflow-y:auto; padding:20px; max-width:860px; width:100%; margin:0 auto; }
+  .msg { margin:12px 0; display:flex; }
+  .msg .bubble { padding:12px 16px; border-radius:14px; max-width:80%; white-space:pre-wrap; line-height:1.55;
+                 font-size:15px; word-break:break-word; }
+  .msg.user { justify-content:flex-end; }
+  .msg.user .bubble { background:var(--me); border-bottom-right-radius:4px; }
+  .msg.bot .bubble { background:var(--bot); border-bottom-left-radius:4px; }
+  .bubble.md, .artifact .md { white-space:normal; }
+  .md h1, .md h2, .md h3, .md h4 { margin:14px 0 8px; line-height:1.3; }
+  .md h1 { font-size:20px; }
+  .md h2 { font-size:18px; }
+  .md h3, .md h4 { font-size:16px; }
+  .md p { margin:8px 0; }
+  .md ul, .md ol { margin:8px 0; padding-left:22px; }
+  .md li { margin:4px 0; }
+  .md hr { border:0; border-top:1px solid #3a4275; margin:14px 0; }
+  .md blockquote { margin:10px 0; padding:8px 12px; border-left:3px solid #7fa6ff; color:#cbd3f3; background:#101631; border-radius:6px; }
+  .md table { width:100%; border-collapse:collapse; margin:10px 0; font-size:14px; }
+  .md th, .md td { border:1px solid #3a4275; padding:7px 9px; text-align:left; vertical-align:top; }
+  .md th { background:#101631; color:#fff; }
+  .md code { background:#101631; color:#dfe6ff; padding:2px 5px; border-radius:5px; font-family:"SFMono-Regular",Consolas,monospace; font-size:.92em; }
+  .md pre { margin:10px 0; padding:12px; background:#101631; border:1px solid #34406e; border-radius:8px; overflow:auto; white-space:pre; }
+  .md pre code { background:transparent; padding:0; border-radius:0; }
+  .md strong { color:#fff; }
+  .status { color:var(--muted); font-size:13px; font-style:italic; margin:8px 4px; display:flex; align-items:center; gap:9px; min-height:38px; }
+  .status-loader { width:36px; height:36px; object-fit:contain; flex:0 0 auto; }
+  .artifact { background:#15193250; border:1px solid #34406e; border-radius:12px; margin:12px 0; }
+  .artifact h4 { margin:0; padding:10px 14px; font-size:14px; border-bottom:1px solid #34406e; color:var(--ok); }
+  .artifact .content { margin:0; padding:14px; font-size:14px; line-height:1.55; max-height:420px; overflow:auto; }
+  .artifact .act { padding:8px 14px; border-top:1px solid #34406e; }
+  .artifact button { background:#34406e; color:var(--txt); border:none; padding:6px 12px; border-radius:8px; cursor:pointer; }
+  footer { padding:14px 20px; background:var(--panel); border-top:1px solid #2a3060; }
+  .composer { max-width:860px; margin:0 auto; display:flex; gap:10px; }
+  textarea { flex:1; resize:none; background:#0c0f22; color:var(--txt); border:1px solid #34406e;
+             border-radius:12px; padding:12px; font-size:15px; height:48px; font-family:inherit; }
+  button.send { background:var(--me); color:#fff; border:none; border-radius:12px; padding:0 22px; font-size:15px;
+                cursor:pointer; }
+  button.send:disabled { opacity:.5; cursor:not-allowed; }
+  .consent { max-width:860px; margin:0 auto 8px; font-size:12px; color:var(--muted); display:flex; gap:8px; align-items:center; }
+  .disclaimer { max-width:860px; margin:8px auto 0; font-size:11px; color:#6b73a0; text-align:center; }
+  a { color:#7fa6ff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🛟 SOS</h1>
+  <span class="tag">사기 피해 구제 도우미 · K-EXAONE</span>
+  <div id="progress"><span id="stage">대기 중</span><div id="bar"><i></i></div><span id="pct">0%</span></div>
+</header>
+
+<main id="chat"></main>
+
+<footer>
+  <div class="consent">
+    <input type="checkbox" id="consent" />
+    <label for="consent">사건 내용을 더 나은 서비스(유사 사례 매칭)에 활용하도록 저장하는 데 동의합니다.</label>
+  </div>
+  <div class="composer">
+    <textarea id="input" placeholder="피해 내용을 편하게 적어주세요. 예: 중고나라에서 35만원 사기를 당했어요…"></textarea>
+    <button class="send" id="send">보내기</button>
+  </div>
+  <div class="disclaimer">
+    본 서비스는 사기 피해 구제 절차 안내와 문서 초안 작성을 돕습니다. 법률 자문이 아니며, 절차·서식은 공식 기관에서 재확인하세요.
+    민감정보는 외부 LLM(K-EXAONE)으로 전송·처리될 수 있습니다.
+  </div>
+</footer>
+
+<script src="/static/agent_debugger.js" defer></script>
+<script>
+let caseId = null;
+let isSending = false;
+let streamSeq = 0;
+let composing = false;
+const chat = document.getElementById('chat');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send');
+const consent = document.getElementById('consent');
+
+async function ensureSession() {
+  if (caseId) return caseId;
+  const r = await fetch('/api/session', {method:'POST'});
+  caseId = (await r.json()).case_id;
+  return caseId;
+}
+
+consent.addEventListener('change', async () => {
+  await ensureSession();
+  await fetch('/api/consent', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({case_id: caseId, consent: consent.checked})});
+});
+
+function addMsg(role, text='') {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + (role === 'user' ? 'user' : 'bot');
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  if (role === 'bot') {
+    b.classList.add('md');
+    b.dataset.raw = text;
+    b.innerHTML = renderMarkdown(text);
+  } else {
+    b.textContent = text;
+  }
+  wrap.appendChild(b); chat.appendChild(wrap);
+  chat.scrollTop = chat.scrollHeight;
+  return b;
+}
+function addStatus(text) {
+  const s = document.createElement('div');
+  s.className = 'status';
+  const loader = document.createElement('img');
+  loader.className = 'status-loader';
+  loader.src = '/static/character_nobg.gif';
+  loader.alt = '';
+  loader.setAttribute('aria-hidden', 'true');
+  const label = document.createElement('span');
+  label.textContent = text;
+  s.appendChild(loader);
+  s.appendChild(label);
+  chat.appendChild(s); chat.scrollTop = chat.scrollHeight;
+  return s;
+}
+function safeDownloadName(name, fallbackExt='txt') {
+  const cleaned = String(name || '').replace(/[\\/:*?"<>|]+/g, '_').trim();
+  if (!cleaned) return 'artifact.' + fallbackExt;
+  return /\.[A-Za-z0-9]{1,8}$/.test(cleaned) ? cleaned : cleaned + '.' + fallbackExt;
+}
+function addArtifact(title, content, filename, kind) {
+  const d = document.createElement('div'); d.className = 'artifact';
+  const h = document.createElement('h4'); h.textContent = '📄 ' + title;
+  const body = document.createElement('div'); body.className = 'content md';
+  body.innerHTML = renderMarkdown(content);
+  const act = document.createElement('div'); act.className = 'act';
+  const btn = document.createElement('button'); btn.textContent = '복사';
+  btn.onclick = () => navigator.clipboard.writeText(content);
+  const dl = document.createElement('button'); dl.textContent='다운로드'; dl.style.marginLeft='8px';
+  dl.onclick = () => {
+    const isMarkdown = kind === 'similar_cases' || String(filename || '').endsWith('.md');
+    const blob=new Blob([content],{type:(isMarkdown ? 'text/markdown' : 'text/plain') + ';charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=safeDownloadName(filename || title, isMarkdown ? 'md' : 'txt');
+    a.click();
+  };
+  act.appendChild(btn); act.appendChild(dl);
+  d.appendChild(h); d.appendChild(body); d.appendChild(act);
+  chat.appendChild(d);
+}
+function scrollBubbleIntoViewOnce(bubble) {
+  const msg = bubble && bubble.parentElement;
+  if (!msg) return;
+  msg.scrollIntoView({block:'start'});
+}
+function setProgress(stage, pct) {
+  const names = {intake:'사건 접수', triage:'적합도 판별', routing:'기관·사례 탐색',
+                 guide:'안내 작성', completed:'완료', out_of_scope:'범위 밖', verify:'피드백'};
+  document.getElementById('stage').textContent = names[stage] || stage;
+  document.getElementById('bar').firstElementChild.style.width = (pct||0)+'%';
+  document.getElementById('pct').textContent = (pct||0)+'%';
+}
+
+function escapeHtml(text) {
+  return String(text || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderInline(text) {
+  let html = escapeHtml(text);
+  html = html.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  return html;
+}
+
+function parseTableRow(line) {
+  return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(cell => cell.trim());
+}
+
+function renderMarkdown(markdown) {
+  const lines = String(markdown || '').replace(/\r\n?/g, '\n').split('\n');
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) { i++; continue; }
+
+    if (/^```/.test(line.trim())) {
+      const code = [];
+      i++;
+      while (i < lines.length && !/^```/.test(lines[i].trim())) {
+        code.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      out.push('<pre><code>' + escapeHtml(code.join('\n')) + '</code></pre>');
+      continue;
+    }
+
+    const heading = line.match(/^(#{1,4})\s+(.+)$/);
+    if (heading) {
+      const level = heading[1].length;
+      out.push(`<h${level}>${renderInline(heading[2].trim())}</h${level}>`);
+      i++;
+      continue;
+    }
+
+    if (/^\s*---+\s*$/.test(line)) {
+      out.push('<hr>');
+      i++;
+      continue;
+    }
+
+    if (
+      line.includes('|') &&
+      i + 1 < lines.length &&
+      /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[i + 1])
+    ) {
+      const header = parseTableRow(line);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].includes('|') && lines[i].trim()) {
+        rows.push(parseTableRow(lines[i]));
+        i++;
+      }
+      out.push(
+        '<table><thead><tr>' +
+        header.map(cell => '<th>' + renderInline(cell) + '</th>').join('') +
+        '</tr></thead><tbody>' +
+        rows.map(row => '<tr>' + row.map(cell => '<td>' + renderInline(cell) + '</td>').join('') + '</tr>').join('') +
+        '</tbody></table>'
+      );
+      continue;
+    }
+
+    const boldHeading = line.match(/^\s*\*\*([^*]+)\*\*\s*$/);
+    if (boldHeading) {
+      out.push('<h3>' + renderInline(boldHeading[1].trim()) + '</h3>');
+      i++;
+      continue;
+    }
+
+    if (/^\s*>\s?/.test(line)) {
+      const quote = [];
+      while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+        quote.push(lines[i].replace(/^\s*>\s?/, ''));
+        i++;
+      }
+      out.push('<blockquote>' + renderInline(quote.join('\n')).replace(/\n/g, '<br>') + '</blockquote>');
+      continue;
+    }
+
+    if (/^\s*[-*]\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        items.push(lines[i].replace(/^\s*[-*]\s+/, ''));
+        i++;
+      }
+      out.push('<ul>' + items.map(item => '<li>' + renderInline(item) + '</li>').join('') + '</ul>');
+      continue;
+    }
+
+    if (/^\s*\d+[.)]\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) {
+        items.push(lines[i].replace(/^\s*\d+[.)]\s+/, ''));
+        i++;
+      }
+      out.push('<ol>' + items.map(item => '<li>' + renderInline(item) + '</li>').join('') + '</ol>');
+      continue;
+    }
+
+    const para = [line.trim()];
+    i++;
+    while (
+      i < lines.length &&
+      lines[i].trim() &&
+      !/^```/.test(lines[i].trim()) &&
+      !/^(#{1,4})\s+/.test(lines[i]) &&
+      !/^\s*---+\s*$/.test(lines[i]) &&
+      !/^\s*>\s?/.test(lines[i]) &&
+      !/^\s*[-*]\s+/.test(lines[i]) &&
+      !/^\s*\d+[.)]\s+/.test(lines[i])
+    ) {
+      para.push(lines[i].trim());
+      i++;
+    }
+    out.push('<p>' + renderInline(para.join('\n')).replace(/\n/g, '<br>') + '</p>');
+  }
+  return out.join('');
+}
+
+async function send() {
+  if (isSending) return;
+  const text = input.value.trim();
+  if (!text) return;
+  isSending = true;
+  const mySeq = ++streamSeq;
+  sendBtn.disabled = true;
+
+  let curStatus = null, botBubble = null;
+  try {
+    await ensureSession();
+    input.value = '';
+    addMsg('user', text);
+    window.AgentDebugger?.markTurnStart?.();
+    const resp = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({case_id: caseId, message: text})});
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream:true});
+      let idx;
+      while ((idx = buf.indexOf('\n\n')) >= 0) {
+        const line = buf.slice(0, idx).trim(); buf = buf.slice(idx+2);
+        if (mySeq !== streamSeq) return;
+        if (!line.startsWith('data:')) continue;
+        const ev = JSON.parse(line.slice(5).trim());
+        if (ev.type === 'status') {
+          if (curStatus) curStatus.remove();
+          curStatus = addStatus(ev.message);
+          setProgress(ev.stage);
+        } else if (ev.type === 'agent_debug') {
+          window.AgentDebugger?.recordAgentIO(ev);
+        } else if (ev.type === 'token') {
+          if (curStatus) { curStatus.remove(); curStatus = null; }
+          if (!botBubble) {
+            botBubble = addMsg('bot');
+            scrollBubbleIntoViewOnce(botBubble);
+          }
+          botBubble.dataset.raw = (botBubble.dataset.raw || '') + ev.text;
+          botBubble.innerHTML = renderMarkdown(botBubble.dataset.raw);
+          window.AgentDebugger?.appendOutput('guide', ev.text);
+        } else if (ev.type === 'replace') {
+          if (!botBubble) {
+            botBubble = addMsg('bot');
+            scrollBubbleIntoViewOnce(botBubble);
+          }
+          botBubble.dataset.raw = ev.text || '';
+          botBubble.innerHTML = renderMarkdown(botBubble.dataset.raw);
+          window.AgentDebugger?.replaceOutput('guide', ev.text || '');
+        } else if (ev.type === 'artifact') {
+          addArtifact(ev.title, ev.content, ev.filename, ev.kind);
+          window.AgentDebugger?.replaceOutput(ev.kind === 'similar_cases' ? 'casebook' : 'document', ev.content || ev.title || '');
+        } else if (ev.type === 'done') {
+          if (curStatus) { curStatus.remove(); curStatus = null; }
+          setProgress(ev.stage, ev.progress ? ev.progress.percent : 0);
+          window.AgentDebugger?.playAnswerRoute?.();
+          botBubble = null;
+        } else if (ev.type === 'error') {
+          if (curStatus) { curStatus.remove(); curStatus = null; }
+          window.AgentDebugger?.clear('오류');
+          addMsg('bot', '⚠️ ' + ev.message);
+        }
+      }
+    }
+  } catch (e) {
+    window.AgentDebugger?.clear('연결 오류');
+    addMsg('bot', '⚠️ 연결 오류: ' + e);
+  } finally {
+    if (mySeq === streamSeq) {
+      isSending = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+}
+
+sendBtn.addEventListener('click', send);
+input.addEventListener('compositionstart', () => { composing = true; });
+input.addEventListener('compositionend', () => {
+  setTimeout(() => { composing = false; }, 0);
+});
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.isComposing || composing || e.keyCode === 229) return;
+    e.preventDefault();
+    send();
+  }
+});
+
+addMsg('bot', '안녕하세요, 사기 피해 구제를 돕는 SOS예요. 어떤 일이 있으셨는지 편하게 말씀해 주세요. ' +
+  '예) "중고나라에서 아이폰 산다고 35만원 보냈는데 연락이 끊겼어요."');
+</script>
+</body>
+</html>

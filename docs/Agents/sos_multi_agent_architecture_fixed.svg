@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+  <defs>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#7e22ce"/>
+    </marker>
+    <style>
+      .title { font: 700 44px Arial, sans-serif; fill: #111827; }
+      .label { font: 700 22px Arial, sans-serif; fill: #111827; }
+      .small { font: 18px Arial, sans-serif; fill: #374151; }
+      .tiny { font: 16px Arial, sans-serif; fill: #374151; }
+      .blueBox { fill: #eff6ff; stroke: #2563eb; stroke-width: 3; rx: 14; }
+      .greenBox { fill: #f0fdf4; stroke: #15803d; stroke-width: 3; rx: 14; }
+      .orangeBox { fill: #fff7ed; stroke: #ea580c; stroke-width: 3; rx: 14; }
+      .purpleBox { fill: #faf5ff; stroke: #7e22ce; stroke-width: 3; rx: 14; }
+      .groupBox { fill: none; stroke: #15803d; stroke-width: 3; stroke-dasharray: 10 8; rx: 18; }
+      .blueLine { fill: none; stroke: #2563eb; stroke-width: 4; marker-end: url(#arrow-blue); }
+      .greenLine { fill: none; stroke: #15803d; stroke-width: 4; marker-end: url(#arrow-green); }
+      .orangeLine { fill: none; stroke: #ea580c; stroke-width: 4; marker-end: url(#arrow-orange); }
+      .purpleLine { fill: none; stroke: #7e22ce; stroke-width: 4; marker-end: url(#arrow-purple); }
+      .thinBlue { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#arrow-blue); }
+      .thinGreen { fill: none; stroke: #15803d; stroke-width: 3; marker-end: url(#arrow-green); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1050" fill="#ffffff"/>
+  <text x="800" y="58" text-anchor="middle" class="title">SOS Multi-Agent Architecture</text>
+
+  <!-- Runtime row -->
+  <rect x="55" y="120" width="170" height="130" class="blueBox"/>
+  <text x="140" y="172" text-anchor="middle" class="label">사용자</text>
+  <text x="140" y="205" text-anchor="middle" class="small">User</text>
+
+  <rect x="305" y="120" width="210" height="130" class="blueBox"/>
+  <text x="410" y="163" text-anchor="middle" class="label">Frontend</text>
+  <text x="410" y="195" text-anchor="middle" class="small">채팅 UI</text>
+  <text x="410" y="222" text-anchor="middle" class="small">SSE 스트리밍</text>
+
+  <rect x="600" y="120" width="210" height="130" class="blueBox"/>
+  <text x="705" y="163" text-anchor="middle" class="label">FastAPI Server</text>
+  <text x="705" y="198" text-anchor="middle" class="small">app.server</text>
+
+  <rect x="895" y="120" width="250" height="130" class="blueBox"/>
+  <text x="1020" y="158" text-anchor="middle" class="label">Agent Runtime</text>
+  <text x="1020" y="190" text-anchor="middle" class="label">Orchestrator</text>
+  <text x="1020" y="224" text-anchor="middle" class="small">app.orchestrator</text>
+
+  <rect x="1270" y="120" width="220" height="130" class="greenBox"/>
+  <text x="1380" y="163" text-anchor="middle" class="label">Supervisor Agent</text>
+  <text x="1380" y="198" text-anchor="middle" class="small">다음 action 판단</text>
+
+  <path d="M225 170 H305" class="blueLine"/>
+  <text x="265" y="150" text-anchor="middle" class="tiny">메시지 입력</text>
+  <path d="M515 170 H600" class="blueLine"/>
+  <text x="558" y="150" text-anchor="middle" class="tiny">요청</text>
+  <path d="M810 170 H895" class="blueLine"/>
+  <text x="852" y="150" text-anchor="middle" class="tiny">이벤트</text>
+  <path d="M1145 170 H1270" class="greenLine"/>
+  <text x="1208" y="150" text-anchor="middle" class="tiny">판단 요청</text>
+  <path d="M1270 215 H1145" class="greenLine"/>
+  <text x="1208" y="240" text-anchor="middle" class="tiny">action 반환</text>
+
+  <!-- Return stream -->
+  <path d="M895 220 H810" class="blueLine"/>
+  <path d="M600 220 H515" class="blueLine"/>
+  <path d="M305 220 H225" class="blueLine"/>
+  <text x="705" y="278" text-anchor="middle" class="tiny">SSE 응답 스트리밍</text>
+
+  <!-- Action row -->
+  <rect x="100" y="390" width="150" height="105" class="greenBox"/>
+  <text x="175" y="432" text-anchor="middle" class="label">Safety</text>
+  <text x="175" y="462" text-anchor="middle" class="small">Agent</text>
+
+  <rect x="285" y="390" width="150" height="105" class="greenBox"/>
+  <text x="360" y="432" text-anchor="middle" class="label">Respond</text>
+  <text x="360" y="462" text-anchor="middle" class="small">Agent</text>
+
+  <rect x="500" y="390" width="150" height="105" class="greenBox"/>
+  <text x="575" y="432" text-anchor="middle" class="label">Intake</text>
+  <text x="575" y="462" text-anchor="middle" class="small">Agent</text>
+
+  <rect x="680" y="390" width="150" height="105" class="greenBox"/>
+  <text x="755" y="432" text-anchor="middle" class="label">Triage</text>
+  <text x="755" y="462" text-anchor="middle" class="small">Agent</text>
+
+  <rect x="860" y="390" width="150" height="105" class="greenBox"/>
+  <text x="935" y="432" text-anchor="middle" class="label">Routing</text>
+  <text x="935" y="462" text-anchor="middle" class="small">Agent</text>
+
+  <rect x="1040" y="390" width="150" height="105" class="greenBox"/>
+  <text x="1115" y="432" text-anchor="middle" class="label">Guide</text>
+  <text x="1115" y="462" text-anchor="middle" class="small">Agent</text>
+
+  <rect x="1220" y="390" width="150" height="105" class="greenBox"/>
+  <text x="1295" y="432" text-anchor="middle" class="label">Document</text>
+  <text x="1295" y="462" text-anchor="middle" class="small">Agent</text>
+
+  <rect x="1405" y="390" width="150" height="105" class="greenBox"/>
+  <text x="1480" y="432" text-anchor="middle" class="label">Feedback</text>
+  <text x="1480" y="462" text-anchor="middle" class="small">Agent</text>
+
+  <rect x="475" y="350" width="920" height="190" class="groupBox"/>
+  <text x="935" y="535" text-anchor="middle" class="label" fill="#15803d">Guide Agent Tools</text>
+  <text x="935" y="563" text-anchor="middle" class="small">app/agents/guide_agent.py</text>
+
+  <!-- Orchestrator dispatch to actions -->
+  <path d="M1020 250 V320 H175 V390" class="greenLine"/>
+  <path d="M1020 320 H360 V390" class="greenLine"/>
+  <path d="M1020 320 H575 V390" class="greenLine"/>
+  <path d="M1020 320 H755 V390" class="greenLine"/>
+  <path d="M1020 320 H935 V390" class="greenLine"/>
+  <path d="M1020 320 H1115 V390" class="greenLine"/>
+  <path d="M1020 320 H1295 V390" class="greenLine"/>
+  <path d="M1020 320 H1480 V390" class="greenLine"/>
+  <text x="1050" y="310" class="tiny">Supervisor가 선택한 action 실행</text>
+
+  <!-- Data/tool layer -->
+  <rect x="160" y="730" width="210" height="120" class="orangeBox"/>
+  <text x="265" y="775" text-anchor="middle" class="label">Institution</text>
+  <text x="265" y="805" text-anchor="middle" class="label">Schema Store</text>
+  <text x="265" y="835" text-anchor="middle" class="small">기관 신고 절차</text>
+
+  <rect x="450" y="730" width="210" height="120" class="orangeBox"/>
+  <text x="555" y="775" text-anchor="middle" class="label">RAG Search</text>
+  <text x="555" y="805" text-anchor="middle" class="small">data_processed</text>
+  <text x="555" y="832" text-anchor="middle" class="small">unified corpus</text>
+
+  <rect x="750" y="710" width="260" height="150" class="purpleBox"/>
+  <text x="880" y="765" text-anchor="middle" class="label">Legal Agent</text>
+  <text x="880" y="798" text-anchor="middle" class="small">app/agents/legal_agent.py</text>
+  <text x="880" y="828" text-anchor="middle" class="small">법령 관계 판단</text>
+
+  <rect x="1105" y="730" width="210" height="120" class="orangeBox"/>
+  <text x="1210" y="775" text-anchor="middle" class="label">Casebook Search</text>
+  <text x="1210" y="805" text-anchor="middle" class="small">판례 / 사례 검색</text>
+
+  <rect x="1355" y="730" width="210" height="120" class="orangeBox"/>
+  <text x="1460" y="775" text-anchor="middle" class="label">Case Store</text>
+  <text x="1460" y="805" text-anchor="middle" class="label">Chat Logs</text>
+  <text x="1460" y="835" text-anchor="middle" class="small">상태 / 대화 저장</text>
+
+  <!-- Tool calls -->
+  <path d="M575 495 V620 H265 V730" class="orangeLine"/>
+  <text x="390" y="643" text-anchor="middle" class="tiny">기관 스키마 조회</text>
+
+  <path d="M755 495 V640 H555 V730" class="orangeLine"/>
+  <text x="650" y="663" text-anchor="middle" class="tiny">법령 / 근거 검색</text>
+
+  <path d="M555 730 V675 H880 V710" class="purpleLine"/>
+  <text x="720" y="700" text-anchor="middle" class="tiny">검색 법령 전달</text>
+
+  <path d="M880 710 V610 H1115 V495" class="purpleLine"/>
+  <text x="1010" y="590" text-anchor="middle" class="tiny">관련 법령 / 위반 가능성 / 주의사항</text>
+
+  <path d="M935 495 V620 H1210 V730" class="orangeLine"/>
+  <text x="1090" y="643" text-anchor="middle" class="tiny">유사 사례 검색</text>
+
+  <path d="M1020 250 V905 H1460 V850" class="orangeLine"/>
+  <text x="1260" y="928" text-anchor="middle" class="tiny">사건 상태, 대화, artifact 저장</text>
+
+  <!-- Final answer from orchestrator only -->
+  <path d="M895 195 H810" class="thinBlue"/>
+  <text x="852" y="205" text-anchor="middle" class="tiny">최종 답변 이벤트</text>
+
+  <!-- Legend -->
+  <rect x="60" y="900" width="300" height="105" fill="#ffffff" stroke="#9ca3af" stroke-width="2" rx="10"/>
+  <rect x="85" y="925" width="24" height="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="122" y="940" class="tiny">런타임 / 시스템</text>
+  <rect x="85" y="952" width="24" height="18" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="122" y="967" class="tiny">에이전트</text>
+  <rect x="85" y="979" width="24" height="18" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="122" y="994" class="tiny">데이터 / 저장소</text>
+  <rect x="225" y="952" width="24" height="18" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  <text x="262" y="967" class="tiny">전문 법령 Agent</text>
+</svg>

@@ -1,0 +1,12 @@
+목표: 구현 계획서 작성
+내용:
+1. /data/workspace/mun-hak.lee/experiments/sos-demo1/reference/ 경로 안에 작업 지시서 및 API 사용 가이드, API key, 현재 작업중인 docker를 생성한 명령어를 파악악 할 것
+2. 작업 지시서에 맞춰 구현 계획을 작성하여 구현계획서.md 파일을 작성하여 저장할 것
+3. 모호한 부분이나 버그가 예상되는 부분, 논리적으로 불가능한 구현이 존재하는 경우 피드백 할 것
+
+/btw 각 agent에게 주어진 prompt를 확인하고 싶어. 어떤 파일을 보면 될까. agent 별로 알려줘.
+
+목표: 피해 사례집 추가
+내용:
+1. /data/workspace/mun-hak.lee/experiments/sos-demo1/DB/casebook_cases.jsonl의 분쟁 사례집을 참조할 것
+2. 해당 내용을 활용하여 유사 피해 사례를 탐색하여 알려줄 것 (/data/workspace/mun-hak.lee/experiments/sos-demo1/reference/SOS\ flow\ v2.png 파일 참조)

@@ -1,0 +1,22 @@
+{
+  "summary": {
+    "seed": 6060601,
+    "passed": 0,
+    "total": 1,
+    "average": 0.0,
+    "all_pass": false
+  },
+  "scores": [
+    {
+      "db_id": "casebook_case:kca_odr:13e75f6d30dc8b411ca5e683",
+      "title": "인터넷서비스 해지 누락으로 결제된 통신요금 전액 환급 요구",
+      "score": 0,
+      "pass": false,
+      "critical_errors": [
+        "judge parse failure"
+      ],
+      "reason": "",
+      "missing": ""
+    }
+  ]
+}
